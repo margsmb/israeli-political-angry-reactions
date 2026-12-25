@@ -51,8 +51,8 @@ plt.rcParams.update(
 
 def _save_both(fig: plt.Figure, stem: str, out_dir: Path = FIG_DIR) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.png", dpi=300)
-    fig.savefig(out_dir / f"{stem}.pdf")
+    fig.savefig(out_dir / f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
 
 
@@ -192,7 +192,7 @@ def plot_fig3_ablation_and_robustness(output_dir: Path = DEFAULT_OUTPUT_DIR) -> 
         ("threshold_sensitivity", "sigma_2.0", "Threshold: μ + 2.0σ"),
         ("min_reactions", "total_reactions_ge_20", "Min reactions ≥ 20"),
         ("min_reactions", "total_reactions_ge_50", "Min reactions ≥ 50"),
-        ("rolling_origin_cycles", "cycle1_to_cycle2_BLIND", "Cycle 1 → 2 (Chrono Check)"),
+        ("rolling_origin_cycles", "cycle1_to_cycle2_BLIND", "Cycle 1 → 2 (Chrono; Dev overlap)"),
         ("rolling_origin_cycles", "cycles12_to_cycle3", "Cycles 1+2 → 3"),
         ("split_ratios", "split_60_40", "Chrono Split 60/40"),
         ("split_ratios", "split_80_20", "Chrono Split 80/20"),
@@ -202,8 +202,6 @@ def plot_fig3_ablation_and_robustness(output_dir: Path = DEFAULT_OUTPUT_DIR) -> 
     y2 = np.arange(len(rob_order))[::-1].astype(float)
     ax2.axvline(0.0, color="#222222", linestyle="--", lw=1.1)
     for y, (grp, scen, lbl) in zip(y2, rob_order):
-        if "Chrono Check" in lbl:
-            ax2.axhspan(y - 0.42, y + 0.42, color="#FFF3CD", alpha=0.75, zorder=0)
         for model, dy, color in (("LR", 0.14, TEAL), ("RF", -0.14, ORANGE)):
             sub = rob[(rob["group"] == grp) & (rob["scenario"] == scen) & (rob["model"] == model) & (rob["level"] == "L2")]
             if sub.empty:
@@ -225,7 +223,7 @@ def plot_fig3_ablation_and_robustness(output_dir: Path = DEFAULT_OUTPUT_DIR) -> 
     ]
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=2, fontsize=8.8)
     fig.suptitle("Ablation and Robustness of Predefined Hebrew Features (Lexicon v2)", fontsize=12, fontweight="bold", y=1.01)
-    fig.subplots_adjust(wspace=0.58)
+    fig.subplots_adjust(wspace=0.72)
     _save_both(fig, "fig3_ablation_and_robustness")
 
 

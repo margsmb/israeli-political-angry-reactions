@@ -42,9 +42,9 @@
 \setlength{\parskip}{0.18em}
 \setlength{\parindent}{0pt}
 \setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.3em}
-\setlength{\floatsep}{5pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{2pt}
 \setlength{\belowcaptionskip}{0pt}
 \renewcommand{\topfraction}{0.92}
@@ -71,25 +71,28 @@
 \maketitle
 
 \begin{abstract}
-This retrospective, non-causal study investigates whether predefined Hebrew lexical and structural features improve out-of-time prediction of unusually high, author-relative \textit{Angry}-reaction shares in Israeli political Facebook posts beyond metadata alone.
+This retrospective, non-causal study asks whether predefined Hebrew lexical and structural features improve out-of-time prediction of unusually high, author-relative \textit{Angry}-reaction shares in Israeli political Facebook posts beyond metadata alone.
 Using $11{,}876$ deduplicated Hebrew posts ($8{,}313$ Dev, $3{,}563$ Test), we compare Logistic Regression and $5$-seed Random Forest across matched metadata, lexicon, and training-fitted TF-IDF feature sets, using paired page-clustered 95\% bootstrap confidence intervals and Holm-adjusted $p$-values.
-On the non-blind 30\% chronological test window, Lexicon v2 receives \textbf{partial support} (positive evidence in three of four primary comparisons; $p_{\text{Holm}}=0.004$), while combined text models (\textbf{L4}) reach Average Precision of $0.259$ (LR) and $0.263$ (RF 5-seed mean).
+On the non-blind 30\% chronological test window, Lexicon v2 receives \textbf{partial support} (positive evidence in three of four primary comparisons, each with $p_{\text{Holm}}=0.004$), while combined text models (\textbf{L4}) reach Average Precision of $0.259$ (LR) and $0.263$ (RF 5-seed mean).
 Ablations and manual audits ($120$ Dev, $100$ Test errors) show that the strongest observed lexicon group (\textit{Anti-Elitism/Corruption}) has limited contextual precision ($42.5\%$), standalone \textit{Out-group/Rival} features lack clear positive lift, and unseen Hebrew forms dominate false negatives ($66.0\%$).
-These findings highlight the predictive utility and semantic limits of predefined Hebrew features within this historical corpus, without establishing causal effects or independent external generalization.
+These results show both the predictive value and the semantic limits of predefined Hebrew features within this historical corpus, without establishing causality or independent external generalization.
 \end{abstract}
 
 \section{Introduction}
 
-Facebook serves as a central arena for contemporary political communication, enabling politicians to address citizens directly while allowing audiences to respond publicly \citep{heiss2019drives, jost2020populism, muraoka2021love}.
-In February 2016, Facebook added five discrete emoji-based Reactions (\textit{Love, Haha, Wow, Sad,} and \textit{Angry}) alongside its existing ``Like'' button, providing low-effort paralinguistic cues of audience emotion \citep{pool2016distant, anwar2024facebook}.
-In political discourse, \textit{Angry} reactions merit attention because anger has been associated with content sharing and online mobilization, while reaction signals can relate to platform visibility \citep{jost2020populism, gerbaudo2023angry, tonnesen2025between}.
-Yet an \textit{Angry} click exhibits target ambiguity: observational counts cannot distinguish whether users are angry \textit{at} the post's author or angry \textit{with} the author toward an opponent or external event \citep{jost2020populism, muraoka2021love, humprecht2024emotionalized}.
+Facebook is a common channel for direct communication between politicians and voters, and public reactions give a visible record of audience response \citep{heiss2019drives, jost2020populism, muraoka2021love}.
+In February 2016, Facebook added five emoji Reactions (\textit{Love, Haha, Wow, Sad,} and \textit{Angry}) alongside ``Like'' as low-effort cues of emotion \citep{pool2016distant, anwar2024facebook}.
+In political posts, \textit{Angry} reactions are worth studying because anger is linked to sharing, mobilization, and platform visibility \citep{jost2020populism, gerbaudo2023angry, tonnesen2025between}.
+At the same time, an \textit{Angry} click is ambiguous. Aggregate counts cannot separate anger \textit{at} the author from anger \textit{with} the author toward an opponent or event \citep{jost2020populism, muraoka2021love, humprecht2024emotionalized}.
 
-Existing scholarship investigates Facebook \textit{Angry} reactions through two distinct lenses: observational explanatory regressions testing in-sample associations between post content, actor traits, and reaction counts \citep{eberl2020whats, jost2020populism, tonnesen2025between}, and a smaller computational stream framing reaction modeling as out-of-sample machine-learning prediction from text \citep{pool2016distant, basile2018facebook, krebs2018social, jayawickrama2022facebook, benedetto2023transformer}.
-Because explanatory associations in historical data do not guarantee out-of-time predictive generalization---and because account-level baselines account for a substantial share of variance in \textit{Angry} counts \citep{jost2020populism, tonnesen2025between}---evaluating whether pre-publication text adds predictive lift requires an explicit chronological predictive design.
+Prior studies examine \textit{Angry} reactions in two main ways.
+One line runs explanatory regressions linking post content and actor traits to reaction counts in-sample \citep{eberl2020whats, jost2020populism, tonnesen2025between}.
+A smaller line treats reaction modeling as out-of-sample prediction from text \citep{pool2016distant, basile2018facebook, krebs2018social, jayawickrama2022facebook, benedetto2023transformer}.
+In-sample correlations do not guarantee future predictive performance, and account identity alone explains much of the variance in \textit{Angry} counts \citep{jost2020populism, tonnesen2025between}.
+For this reason, testing whether pre-publication text adds real predictive value requires a chronological out-of-time design.
 
-Drawing on the Israeli multi-election Facebook corpus introduced by \citet{schler2020profiling}, this final seminar report extends our Ex3 methodology pilot into a reproducible experimental evaluation.
-Our three primary scientific contributions are:
+Using the Israeli election corpus introduced by \citet{schler2020profiling}, this report extends our Ex3 methodology pilot into a reproducible final evaluation.
+Our three main contributions are:
 \begin{itemize}
     \item A transparent, literature-grounded Hebrew Lexicon v2 (four categories aligned 1:1 with Section~2.2, \textit{urgency} removed from the primary specification, surface- and context-audited strictly on the 70\% Dev partition across $120$ posts), published in JSON and Appendix~\ref{app:lexicon_v2}.
     \item A matched L0--L4 chronological evaluation across Logistic Regression and $5$-seed Random Forest with paired page-clustered 95\% bootstrap CIs, Holm-adjusted $p$-values, transparent Ex3 v1 vs.\ Ex4 v2 disclosure, and claim-tied robustness checks including an additional chronological Cycle~1$\rightarrow$2 check.
@@ -104,15 +107,15 @@ Early computational studies adopted Facebook reactions as supervision signals wh
 \citet{pool2016distant} used reactions across 14 public pages for distant-supervised SVM emotion classification with TF-IDF, word ($2$--$3$) and character ($2$--$5$) $n$-grams, negation, punctuation, and embeddings.
 They excluded \textit{Like} as an underspecified default signal, found that excluding handcrafted lexicon features (\textit{NRC10}) improved development micro-F1 from $0.450$ to $0.469$, and observed that similar events could receive different emotion labels across pages.
 Extending to direct reaction prediction, \citet{basile2018facebook} predicted reaction entropy and normalized $0$--$1$ proportions across $3{,}595$ Italian news posts (and volume across $5{,}223$ posts) via linear regression and LinearSVM under $10$-fold cross-validation; $n$-gram models beat a mean dummy baseline ($\text{MSE} = 0.02$ vs.\ $0.04$), whereas adding \textit{Sentix} polarity scores did not improve MSE, and cross-source transfer weakened across partisan outlets.
-\citet{krebs2018social} combined CNN/LSTM models with an \textit{EmoLex}-based SVM across $8{,}103$ customer-service posts ($\text{MSE} = 0.135$ excluding \textit{Like}), but mined user comments attached to each post---post-publication signals unavailable at publication time.
+\citet{krebs2018social} combined CNN/LSTM models with an \textit{EmoLex}-based SVM across $8{,}103$ customer-service posts ($\text{MSE} = 0.135$ excluding \textit{Like}). However, they used user comments written after publication, which are unavailable when a post goes live.
 
-More recent work examined election timelines, lower-resource languages, and ante-publication encoders \citep{schler2020profiling, jayawickrama2022facebook, benedetto2023transformer, anwar2024facebook}.
-Across three contiguous 2018--2020 Israeli election cycles---the source archive of our corpus---\citet{schler2020profiling} showed that election-relative temporal features aided astroturfing user classification, documenting campaign-phase structure (though targeting accounts rather than post-level reactions).
-In Sinhala, \citet{jayawickrama2022facebook} modeled normalized reaction vectors across $526{,}732$ cleaned posts, showing that retaining \textit{Like} ($95.43\%$ of raw reactions) degraded rarer emotion prediction and that fine-grained \textit{Angry} prediction remained modest (Core Reaction $\text{F1} \approx 0.13$ without \textit{Like}) relative to coarse binary splits ($\text{F1} = 0.707 / 0.418$).
+More recent work examined election timelines, lower-resource languages, and pre-publication encoders \citep{schler2020profiling, jayawickrama2022facebook, benedetto2023transformer, anwar2024facebook}.
+\citet{schler2020profiling} analyzed three 2018--2020 Israeli election cycles (the source archive of our corpus) and found that election-relative timing helped classify astroturfing users, although that study targeted accounts rather than post-level reactions.
+In Sinhala, \citet{jayawickrama2022facebook} modeled normalized reaction vectors across $526{,}732$ cleaned posts. Retaining \textit{Like} ($95.43\%$ of raw reactions) hurt rarer emotion prediction, and Core Reaction \textit{Angry} remained hard ($\text{F1} \approx 0.13$ without \textit{Like}) compared with binary splits ($\text{F1} = 0.707 / 0.418$).
 For ante-publication forecasting, \citet{benedetto2023transformer} predicted $24$-hour follower-normalized log reaction counts across $709{,}142$ UK news posts ($80/10/10$ split) strictly from pre-publication text and metadata.
 On raw \textit{Angry} counts, both a $10$-post moving average and metadata-only models yielded $\text{MedAPE} > 100\%$, whereas TF-IDF plus metadata lowered \textit{Angry} MedAPE from $78.52\%$ (TF-IDF alone) to $69.45\%$ and fine-tuned XLM-RoBERTa reached $56.30\%$ \citep{benedetto2023transformer}.
-Synthesizing 64 empirical studies (2016--2023), \citet{anwar2024facebook} concluded that automated reaction prediction remains constrained by semantic ambiguity, audience norms, and language-specific NLP limitations.
-Together, this stream mandates excluding post-publication comments, pairing lexical features against strong metadata baselines and TF-IDF benchmarks, and adopting a forward chronological evaluation split.
+Synthesizing 64 empirical studies (2016--2023), \citet{anwar2024facebook} concluded that automated reaction prediction remains limited by semantic ambiguity, audience norms, and language-specific NLP gaps.
+Taken together, these studies support excluding post-publication comments, comparing lexical features against metadata and TF-IDF baselines, and evaluating chronologically.
 
 \subsection{Linguistic and Rhetorical Correlates Motivating Lexicon v2 (2017--2025)}
 
@@ -123,14 +126,17 @@ Explanatory political communication studies identify four recurring textual and 
     \item \textbf{Direct Anger and Negative Affect:} Across $7{,}048$ Hungarian election posts, \citet{bene2017viral} linked negative critical and attack tone to elevated engagement. \citet{eberl2020whats} linked negative sentiment and issue salience to elevated \textit{Angry} counts in Austria; \citet{jost2020populism} reported $\text{IRR} = 1.38$ for emotionalized rhetoric; and \citet{brady2017emotion} associated moral-emotional words with higher retweet diffusion ($\text{IRR} = 1.20$) across $563{,}312$ US tweets.
     \item \textbf{Expressive Punctuation and Character Flooding:} \citet{pool2016distant} incorporated punctuation features for reaction-based emotion classification, and \citet{bene2017viral} noted associations between expressive paralinguistic cues and engagement on political Facebook pages.
 \end{enumerate}
-Conversely, no reviewed study empirically supported a standalone \textit{urgency} dictionary; accordingly, we removed \textit{urgency} from the primary literature-grounded Lexicon v2 (retaining it only in the frozen Ex3 v1 comparison).
+In contrast, no reviewed study empirically supported a standalone \textit{urgency} dictionary. We therefore removed \textit{urgency} from primary Lexicon v2 and kept it only in the frozen Ex3 v1 comparison.
 These studies motivate broad candidate feature families rather than validate any specific Hebrew dictionary.
 Topic-level analyses also note higher \textit{Angry} counts around security, immigration, economy, energy, and foreign-policy posts \citep{gerbaudo2023angry, tonnesen2025between}, informing our error-analysis taxonomy rather than our fixed lexical dictionary.
 
 \subsection{Author Heterogeneity, Target Normalization, and Research Question}
 
-Account-level identity explains substantial variance in \textit{Angry} reactions: \citet{jost2020populism} reported $\text{ICC} = 0.66$ across 17 German pages; \citet{muraoka2021love} normalized \textit{Angry} by total reactions (\texttt{Angry Proportion}) across $2{,}146{,}078$ posts in 79 democracies to separate tone from volume; \citet{humprecht2024emotionalized} documented strong actor heterogeneity (including Donald Trump's antagonistic posts attracting predominantly \textit{Love}); and \citet{tonnesen2025between} showed that an explanatory control baseline---including account intercepts, followers, and observed engagement volume rather than pre-publication metadata alone---yielded $R^2 = 0.390 / 0.734$ (vs.\ $0.398 / 0.735$ after adding issues and party).
-These findings motivate defining our outcome relative to each politician's training-period baseline ($\mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$) and holding classifier families constant when comparing metadata-only versus metadata-plus-text models.
+Account-level identity accounts for a large share of variance in \textit{Angry} reactions.
+\citet{jost2020populism} reported $\text{ICC} = 0.66$ across 17 German pages, and \citet{muraoka2021love} normalized \textit{Angry} by total reactions (\texttt{Angry Proportion}) across $2{,}146{,}078$ posts in 79 democracies to separate tone from volume.
+\citet{humprecht2024emotionalized} documented strong actor heterogeneity (for example, Donald Trump's antagonistic posts attracted mostly \textit{Love}).
+Finally, \citet{tonnesen2025between} reported that an explanatory control baseline (including account intercepts, followers, and observed engagement volume, rather than pre-publication metadata alone) yielded $R^2 = 0.390 / 0.734$, compared with $0.398 / 0.735$ after adding issues and party.
+These findings motivate defining our outcome relative to each politician's training-period baseline ($\mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$) and keeping classifier families fixed when comparing metadata-only and metadata-plus-text models.
 
 Appendix~\ref{app:lit_matrix} synthesizes all $18$ reviewed studies with DOIs/stable IDs.
 Among the studies reviewed here, out-of-time prediction of author-relative Hebrew \textit{Angry} shares remains untested; accordingly, our research question is:
@@ -228,7 +234,8 @@ Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabba
 Summing all seven Facebook reaction counters gives $\text{AngryRatio}_i = \text{Likes.Angry}_i / \sum_r \text{Likes.}r_i$, adopting the reaction-share normalization of \citet{muraoka2021love}.
 As an original operational threshold inspired by high account-level heterogeneity \citep[$\text{ICC}=0.66$;][]{jost2020populism}, post $i$ on page $p$ is labeled positive ($Y_{i,p}=1$) iff $\text{AngryRatio}_{i,p} > \mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$ ($n_{p,\text{train}} \ge 10$, $\sigma_{p,\text{train}} > 0$), freezing thresholds before validation and test evaluation.
 All post-publication fields (comments, shares, reaction counts, comment text) are strictly excluded from model inputs \citep{krebs2018social, benedetto2023transformer}.
-Operationally, a positive label denotes an unusually high recorded \textit{Angry}-reaction share relative to that page's training baseline---not a measured real-time increase over preceding posts or verified emotional state; because labels rely on static archival counts, we make no claim of real-time deployment validity.
+Operationally, a positive label marks an unusually high recorded \textit{Angry}-reaction share relative to that page's training baseline, rather than a real-time increase over preceding posts or verified emotional state.
+Because labels come from static archival counts, we do not claim real-time deployment validity.
 
 \textbf{Pre-Publication Predictors.}
 \begin{itemize}
@@ -337,7 +344,7 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 
 \begin{figure}[htb!]
 \centering
-\includegraphics[width=0.78\textwidth]{fig1_forest_delta_ap.pdf}
+\includegraphics[width=0.73\textwidth]{fig1_forest_delta_ap.pdf}
 \vspace{-0.4em}
 \caption{Three of four primary L2 page-clustered 95\% CIs exclude zero (LR vs.\ L1a marginally crosses zero), while all four secondary L4 comparisons yield large positive gains above metadata baselines.}
 \label{fig:forest}
@@ -345,7 +352,7 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 
 \begin{figure}[htb!]
 \centering
-\includegraphics[width=0.78\textwidth]{fig2_pr_curves_L0_L4.pdf}
+\includegraphics[width=0.73\textwidth]{fig2_pr_curves_L0_L4.pdf}
 \vspace{-0.4em}
 \caption{Out-of-time precision--recall curves across L0--L4 (non-blind 30\% test window, $10.19\%$ base rate). Predefined Lexicon v2 (L2) lifts precision well above metadata across the recall range, and TF-IDF (L3/L4) provides the largest ranking gain.}
 \label{fig:pr_curves}
@@ -353,25 +360,26 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 
 \textbf{Honest Side-by-Side Comparison: Ex3 Lexicon v1 vs.\ Ex4 Lexicon v2.}
 Full numerical results appear in Table~\ref{tab:v1_vs_v2} (Appendix~\ref{app:tuning}).
-Replacing the frozen Ex3 v1 lexicon (including ungrounded \textit{urgency}) with literature-grounded v2 improves primary \textbf{L2} in both LR (AP $0.169 \rightarrow 0.174$; ROC-AUC $0.591 \rightarrow 0.623$; Macro-F1 $0.497 \rightarrow 0.567$) and RF (AP $0.185 \rightarrow 0.186$; ROC-AUC $0.630 \rightarrow 0.635$), and nudges RF \textbf{L4} slightly higher ($0.261 \rightarrow 0.263$).
+Replacing the frozen Ex3 v1 lexicon with literature-grounded v2 improves primary \textbf{L2} in both LR (AP $0.169 \rightarrow 0.174$; ROC-AUC $0.591 \rightarrow 0.623$; Macro-F1 $0.497 \rightarrow 0.567$) and RF (AP $0.185 \rightarrow 0.186$; ROC-AUC $0.630 \rightarrow 0.635$), and nudges RF \textbf{L4} slightly higher ($0.261 \rightarrow 0.263$).
 However, LR \textbf{L4} AP is \textbf{lower} under v2 than under v1 ($0.259$ vs.\ $0.274$, $\Delta\text{AP}$ vs.\ L1b $+0.139$ vs.\ $+0.154$), even though v2 achieves higher LR \textbf{L4} ROC-AUC ($0.741$ vs.\ $0.736$).
-This trade-off suggests that the dropped \textit{urgency} tokens carried small ranking signal inside the high-recall tail of sparse linear combinations with TF-IDF; we retain v2 as primary strictly for literature alignment.
+This trade-off may reflect the combined changes between Lexicon v1 and Lexicon v2 (category revisions and collision exclusions), rather than the removal of \textit{urgency} alone. We retain v2 as primary strictly for literature alignment.
 
 \subsection{Practical Effect Size: What Do These Numbers Mean for an Analyst?}
 
-To translate AP gains into operational workload (\texttt{outputs/confusion\_and\_practical\_impact.csv}; default $p=0.5$ threshold, $363$ positives among $3{,}563$ test posts; RF rows evaluate the \textbf{5-seed probability-averaged ensemble}, explaining the slight difference from Table~\ref{tab:ex4_main_results}'s per-seed means of $31.6\% / 28.4\%$ for RF L4), consider a researcher monitoring $1{,}000$ incoming political posts:
+To put the AP gains in practical terms (\texttt{outputs/confusion\_and\_practical\_impact.csv}; default $p=0.5$ threshold, $363$ positives in $3{,}563$ test posts), suppose a researcher monitors $1{,}000$ incoming political posts.
+Note that RF rows below evaluate the \textbf{5-seed probability-averaged ensemble}, which explains the small gap from the per-seed means in Table~\ref{tab:ex4_main_results} ($31.6\% / 28.4\%$ for RF L4):
 \begin{itemize}
-    \item Using \textbf{LR L1b} (metadata + length alone), the model flags \textbf{$423$ posts} ($42.3\%$) to catch $47$ elevated-\textit{Angry} posts ($46.3\%$ recall, $11.1\%$ precision --- nearly indistinguishable from the $10.2\%$ base rate, generating \textbf{$7.98$ false alarms per true positive}; $\text{TN}=1{,}860, \text{FP}=1{,}340, \text{FN}=195, \text{TP}=168$).
+    \item Using \textbf{LR L1b} (metadata + length alone), the model flags \textbf{$423$ posts} ($42.3\%$) to catch $47$ elevated-\textit{Angry} posts ($46.3\%$ recall, $11.1\%$ precision, close to the $10.2\%$ base rate, with \textbf{$7.98$ false alarms per true positive}; $\text{TN}=1{,}860, \text{FP}=1{,}340, \text{FN}=195, \text{TP}=168$).
     \item Adding Lexicon v2 (\textbf{LR L2}) \textbf{cuts alert volume in half} to \textbf{$213$ posts} ($21.3\%$) and \textbf{halves false alarms per TP to $4.01$} ($20.0\%$ precision, $1.96\times$ lift over prior, $41.6\%$ recall; $\text{TN}=2{,}594, \text{FP}=606, \text{FN}=212, \text{TP}=151$).
-    \item Moving to the combined text models, \textbf{LR L4} catches $49$ elevated-\textit{Angry} posts per $1{,}000$ at $24.1\%$ precision ($2.37\times$ lift, $3.15$ false alarms/TP; $\text{TN}=2{,}646, \text{FP}=554, \text{FN}=187, \text{TP}=176$), while the more conservative \textbf{RF L4 ensemble} flags only $91$ posts per $1{,}000$ ($9.1\%$) at \textbf{$32.7\%$ precision} ($3.21\times$ lift, \textbf{$2.06$ false alarms/TP}, $29.2\%$ recall; $\text{TN}=2{,}982, \text{FP}=218, \text{FN}=257, \text{TP}=106$).
+    \item Using the combined text models, \textbf{LR L4} catches $49$ elevated-\textit{Angry} posts per $1{,}000$ at $24.1\%$ precision ($2.37\times$ lift, $3.15$ false alarms/TP; $\text{TN}=2{,}646, \text{FP}=554, \text{FN}=187, \text{TP}=176$). The more conservative \textbf{RF L4 ensemble} flags $91$ posts per $1{,}000$ ($9.1\%$) at \textbf{$32.7\%$ precision} ($3.21\times$ lift, \textbf{$2.06$ false alarms/TP}, $29.2\%$ recall; $\text{TN}=2{,}982, \text{FP}=218, \text{FN}=257, \text{TP}=106$).
 \end{itemize}
-Because fixed $p=0.5$ cutoffs can be sensitive to model calibration differences, an \textbf{exploratory} shared-budget Top-10\% ranking check ($100$ reviewed per $1{,}000$ posts; \texttt{outputs/exploratory\_l4\_vs\_l3\_and\_topk.csv}) shows the same ordering: true positives caught per $100$ reviewed posts rise from $15.7$ (L1b) $\rightarrow 24.7$ (L2) $\rightarrow 30.3$ (L4) in LR, and from $20.8$ (L1b) $\rightarrow 25.8$ (L2) $\rightarrow 31.2$ (L4) in RF (Top-20\% recall reaches $47.9\%$ LR / $49.3\%$ RF L4).
-Thus, even at modest absolute AP ($\sim 0.17$--$0.26$), pre-publication text features substantially triage manual monitoring effort---though roughly two to four false alarms remain for every true positive flagged, making these models suitable for prioritization rather than automated classification.
+Fixed $p=0.5$ cutoffs can be affected by calibration differences between models. As an \textbf{exploratory} check under a shared Top-10\% review budget ($100$ posts reviewed per $1{,}000$; \texttt{outputs/exploratory\_l4\_vs\_l3\_and\_topk.csv}), the ranking stays the same: true positives per $100$ reviewed posts rise from $15.7$ (L1b) $\rightarrow 24.7$ (L2) $\rightarrow 30.3$ (L4) in LR, and from $20.8$ (L1b) $\rightarrow 25.8$ (L2) $\rightarrow 31.2$ (L4) in RF (Top-20\% recall reaches $47.9\%$ LR and $49.3\%$ RF L4).
+Overall, even at modest AP ($\sim 0.17$--$0.26$), pre-publication text features help narrow down manual review. Still, two to four false alarms remain for each true positive, so these models fit ranking and triage rather than automatic decisions.
 
 \subsection{Feature-Category Ablation and Dev-Only Semantic Construct Audit}
 
-Table~\ref{tab:ex4_category_ablation} (and Fig.~\ref{fig:ablation}, Panel A) decomposes \textbf{L2} by adding each category alone to \textbf{L1b} and dropping each category from full \textbf{L2}.
-Contrary to expectations from US English literature \citep{rathje2021outgroup}, the feature group labeled \textbf{\textit{Anti-Elitism/Corruption}}---not \textit{Out-group/Rival}---exhibits the largest observed predictive contribution among the evaluated lexicon categories, particularly in Random Forest, despite limited contextual alignment ($42.5\%$) with its intended semantic construct: adding it alone lifts RF AP by $+0.029$ $[+0.004, +0.050]$ ($p_{\text{Holm}}=0.032$) and LR by $+0.022$ $[-0.001, +0.046]$ ($p_{\text{Holm}}=0.032$), while dropping it reduces RF AP by $-0.026$ $[-0.046, -0.002]$.
+Table~\ref{tab:ex4_category_ablation} (and Fig.~\ref{fig:ablation}, Panel A) breaks down \textbf{L2} by adding each category alone to \textbf{L1b} and dropping each category from full \textbf{L2}.
+Contrary to expectations from US English studies \citep{rathje2021outgroup}, the feature group labeled \textbf{\textit{Anti-Elitism/Corruption}} shows the largest observed predictive contribution among the evaluated lexicon categories, especially in Random Forest, despite limited contextual alignment ($42.5\%$). Adding it alone lifts RF AP by $+0.029$ $[+0.004, +0.050]$ ($p_{\text{Holm}}=0.032$) and LR by $+0.022$ $[-0.001, +0.046]$ ($p_{\text{Holm}}=0.032$), while dropping it reduces RF AP by $-0.026$ $[-0.046, -0.002]$.
 \textit{Direct Anger} contributes modestly in combination (leave-one-out: LR $-0.011$ $[-0.023, -0.003]$, RF $-0.011$ $[-0.023, -0.001]$), and \textit{Expressive Punctuation/Flooding} yields a small positive add-one-in lift in LR ($+0.010$ $[+0.000, +0.027]$, $p_{\text{Holm}}=0.040$).
 In contrast, \textbf{standalone \textit{Out-group/Rival} features did not show clear evidence of positive predictive lift}: the observed RF point estimate was approximately zero ($+0.000$ $[-0.021, +0.007]$, $p_{\text{Holm}}=0.599$), while the LR interval still permits modest positive lift ($+0.013$ $[-0.009, +0.034]$, $p_{\text{Holm}}=0.208$); dropping it leaves RF AP virtually unchanged ($+0.002$ $[-0.006, +0.011]$).
 
@@ -455,8 +463,8 @@ Table~\ref{tab:ex4_robustness} and Figure~\ref{fig:ablation} (Panel B) show that
 \midrule
 Threshold: $\mu + 0.5\sigma$ & LR & 3,563 & 13.7\% & 0.211 & +0.057 [+0.037, +0.081] & 0.006 \\
 Threshold: $\mu + 0.5\sigma$ & RF & 3,563 & 13.7\% & 0.230 & +0.050 [+0.025, +0.081] & 0.006 \\
-Threshold: $\mu + 1.0\sigma$ (main) & LR & 3,563 & 10.2\% & 0.174 & +0.054 [+0.033, +0.078] & 0.006 \\
-Threshold: $\mu + 1.0\sigma$ (main) & RF & 3,563 & 10.2\% & 0.186 & +0.050 [+0.022, +0.068] & 0.006 \\
+Threshold: $\mu + 1.0\sigma$ (main) & LR & 3,563 & 10.2\% & 0.174 & +0.054 [+0.032, +0.078] & 0.006 \\
+Threshold: $\mu + 1.0\sigma$ (main) & RF & 3,563 & 10.2\% & 0.186 & +0.050 [+0.024, +0.067] & 0.006 \\
 Threshold: $\mu + 2.0\sigma$ & LR & 3,563 & 5.8\% & 0.109 & +0.035 [+0.013, +0.066] & 0.006 \\
 Threshold: $\mu + 2.0\sigma$ & RF & 3,563 & 5.8\% & 0.111 & +0.038 [+0.009, +0.075] & 0.006 \\
 Min reactions $\ge 20$ & LR & 3,561 & 10.4\% & 0.182 & +0.056 [+0.034, +0.083] & 0.004 \\
@@ -483,13 +491,15 @@ Activity: Top tertile (7 pages) & LR & 1,736 & 9.3\% & 0.173 & +0.077 (descripti
 Activity: Top tertile (7 pages) & RF & 1,736 & 9.3\% & 0.196 & +0.066 (descriptive) & --- \\
 Activity: Mid/low (16 pages) & LR & 1,827 & 11.1\% & 0.181 & +0.044 (descriptive) & --- \\
 Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive) & --- \\
+\midrule
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize Note: Main $\mu+1.0\sigma$ CIs match Table~\ref{tab:ex4_main_results} ($p_{\text{Holm}}=0.006$ under this 6-test family vs.\ $0.004$ in Table~\ref{tab:ex4_main_results}'s 4-test family; standalone bootstrap draws in \texttt{ablation\_and\_robustness.csv} agree within $\pm 0.002$).} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[htb!]
 \centering
-\includegraphics[width=0.82\textwidth]{fig3_ablation_and_robustness.pdf}
+\includegraphics[width=0.77\textwidth]{fig3_ablation_and_robustness.pdf}
 \vspace{-0.4em}
 \caption{Panel A: \textit{Anti-Elitism/Corruption} exhibits the largest observed contribution to L2 lift (particularly in RF), while standalone \textit{Out-group/Rival} shows no clear evidence of positive lift. Panel B: L2 gains over L1b remain positive across thresholds, volume filters, splits, Netanyahu exclusion, and Cycles~1+2$\rightarrow$3 (with RF marginally crossing zero on the Cycle~1$\rightarrow$2 chronological check).}
 \label{fig:ablation}
@@ -497,9 +507,9 @@ Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive
 
 \begin{figure}[htb!]
 \centering
-\includegraphics[width=0.78\textwidth]{fig4_per_page_ap.pdf}
+\includegraphics[width=0.73\textwidth]{fig4_per_page_ap.pdf}
 \vspace{-0.4em}
-\caption{Per-page Average Precision across all $23$ active test pages: L2 improves over L1b on $20/23$ pages ($87.0\%$) in LR and $16/23$ pages ($69.6\%$) in RF, showing broad cross-author consistency beyond Netanyahu.}
+\caption{Per-page Average Precision across all $23$ active test pages: L2 improves over L1b on $20/23$ pages ($87.0\%$) in LR and $16/23$ pages ($69.6\%$) in RF, showing broad cross-author consistency beyond Netanyahu (note that Moshe kahalon has only $n=13$, $1$ positive, producing an $\text{AP}=1.000$ small-sample edge case).}
 \label{fig:per_page}
 \end{figure}
 
@@ -534,31 +544,34 @@ FN & Boundary / near-cutoff noise & 2 / 50 & 4.0\% & Positive or routine posts l
 \end{tabularx}
 \end{table}
 
-Two sharp diagnostic insights emerge from these $100$ errors (mechanism labels reflect coded interpretations consistent with observed reaction shares rather than established user intent).
-First, \textbf{FP errors ($52\%$ coded as supporter-rallying dilution; $49\%$ rated noise/shock)} are consistent with audience dynamics and baseline heterogeneity rather than broken regexes: high-reach partisan attacks frequently draw heavy \textit{Like}/\textit{Love} volume, suppressing \textit{Angry} shares \citep[cf.][]{humprecht2024emotionalized}.
-Second, \textbf{FN errors ($66\%$ unseen lexical signal; $70\%$ judged fixable via features)} highlight specific \textbf{Hebrew NLP bottlenecks}: Lexicon v2 missed inflected verb/adjective forms of covered roots (e.g., shaming verbs and adjectival ``disgraceful''), double clitic prefixes (\textit{and-the-}, \textit{that-the-}), spelling variants (double-\textit{yod}), English code-switching, and judicial/corruption terms absent from the compact predefined list.
-Quantitatively, \textbf{LR L4} (TF-IDF) recovered $12/33$ ($36.4\%$) of unseen-lexical FNs at $p \ge 0.5$ ($14/50 = 28.0\%$ of all sampled FNs, assigning higher probability than LR L2 on $15/33$ and $18/50$ respectively), helping account for the AP jump from L2 ($0.174$) to L4 ($0.259$).
-Meanwhile, unvocalized Hebrew homographs appeared in False Positives: while prefixed \textit{bimkomam}/\textit{limkomam} were excluded in Lexicon v2, bare unprefixed \textit{mekomam} (``their place''; $2$ FPs) and \textit{hamekomem} ($1$ FP) still generated matches, alongside in-group partisan self-labeling (\textit{smol}).
+Two main patterns appear in these $100$ errors (labels reflect coded interpretations of observed reaction shares, not verified user intent).
+First, \textbf{FP errors ($52\%$ coded as supporter-rallying dilution; $49\%$ rated noise/shock)} are consistent with audience dynamics and baseline differences rather than broken regexes. Strong partisan attacks often draw heavy \textit{Like}/\textit{Love} volume, which lowers the \textit{Angry} share \citep[cf.][]{humprecht2024emotionalized}.
+Second, \textbf{FN errors ($66\%$ unseen lexical signal; $70\%$ judged fixable via features)} point to concrete \textbf{Hebrew NLP gaps}: Lexicon v2 missed inflected verb and adjective forms of covered roots, double clitic prefixes (\textit{and-the-}, \textit{that-the-}), spelling variants (double-\textit{yod}), English code-switching, and judicial or corruption terms absent from the compact list.
+In numbers, \textbf{LR L4} recovered $12/33$ ($36.4\%$) of unseen-lexical FNs at $p \ge 0.5$ ($14/50 = 28.0\%$ of all sampled FNs, and gave higher probability than LR L2 on $15/33$ and $18/50$). This helps explain the AP jump from L2 ($0.174$) to L4 ($0.259$).
+Unvocalized Hebrew homographs also appeared in False Positives: while prefixed \textit{bimkomam}/\textit{limkomam} were blocked in Lexicon v2, unprefixed \textit{mekomam} (``their place''; $2$ FPs) and \textit{hamekomem} ($1$ FP) still matched, alongside in-group self-labeling (\textit{smol}).
 
 \section{Discussion, Limitations, and Ethics}
 
 \textbf{Predictive Interpretation Within Claim Limits.}
-Across both LR and RF, pre-publication Hebrew text features improve out-of-time ranking of elevated, author-relative \textit{Angry}-reaction shares across most specifications beyond author identity, posting time, and word count.
-However, these results are strictly predictive associations in historical Israeli election posts, not evidence that specific words induce anger.
-Moreover, Facebook reactors represent a self-selected, politically mobilized online minority rather than Israeli voters or electoral support.
-Three findings stand out relative to prior work:
-(1) The feature group labeled \textit{Anti-Elitism/Corruption} exhibited the largest observed predictive contribution among the evaluated lexicon categories, consistent with populist-rhetoric accounts \citep{jost2020populism, humprecht2024emotionalized}, whereas standalone \textit{Out-group/Rival} features did not show clear evidence of positive predictive lift (RF $+0.000$ $[-0.021, +0.007]$; LR $+0.013$ $[-0.009, +0.034]$), despite strong explanatory correlations in US data \citep{rathje2021outgroup}.
-Five differences help explain this divergence: (i) English vs.\ Hebrew morphology, (ii) two-party US vs.\ multiparty Israeli coalition politics, (iii) Twitter+Facebook vs.\ 2018--2020 Facebook pages, (iv) in-sample OLS vs.\ out-of-time within-author AP, and (v) partisan camp self-labeling (e.g., ``the left'' as a positive in-group cue) plus heavy supportive \textit{Like/Love} dilution on high-reach attack posts \citep[mirroring Trump in][]{humprecht2024emotionalized}.
-(2) Training-fitted TF-IDF ($1$--$3$g, max $2{,}500$ features) in \textbf{L3} and combined text models (\textbf{L4}) substantially outperformed the compact predefined lexicon, echoing \citet{pool2016distant} and \citet{benedetto2023transformer} that data-driven representations better capture morphology, multi-word political scandals, and emerging campaign vocabulary.
-(3) Weak and inconclusive outcomes remain scientifically informative: \texttt{LR L2 vs.\ L1a} is \textbf{inconclusive} at the page-clustered level ($[-0.012, +0.077]$, $p_{\text{Holm}}=0.054$), \texttt{RF L2} crossed zero on the Cycle~1$\rightarrow$2 chronological check, \texttt{LR L4} AP was slightly lower under v2 than v1 ($0.259$ vs.\ $0.274$), and the feature group labeled \textit{Anti-Elitism/Corruption} had only $42.5\%$ contextual precision despite exhibiting the largest observed predefined predictive contribution---demonstrating that lexical predictive utility does not imply clean semantic construct validity.
+Across both LR and RF, pre-publication Hebrew text features improve out-of-time ranking of elevated, author-relative \textit{Angry}-reaction shares in most specifications beyond author identity, posting time, and word count.
+These results are predictive associations in historical Israeli election posts. They do not show that specific words induce anger.
+In addition, Facebook reactors are a self-selected, politically active online group rather than Israeli voters or electoral support.
+Three results are worth comparing with prior work:
+(1) The feature group labeled \textit{Anti-Elitism/Corruption} showed the largest observed predictive contribution among the lexicon categories, consistent with populist-rhetoric studies \citep{jost2020populism, humprecht2024emotionalized}. By contrast, standalone \textit{Out-group/Rival} features lacked clear evidence of positive lift (RF $+0.000$ $[-0.021, +0.007]$; LR $+0.013$ $[-0.009, +0.034]$), unlike US correlations \citep{rathje2021outgroup}.
+Five differences help account for this gap: English vs.\ Hebrew morphology, two-party US vs.\ multiparty Israeli politics, Twitter+Facebook vs.\ 2018--2020 Facebook pages, in-sample OLS vs.\ out-of-time within-author AP, and partisan camp self-labeling (such as ``the left'' as an in-group cue) plus heavy \textit{Like/Love} dilution on attack posts \citep[similar to Trump in][]{humprecht2024emotionalized}.
+(2) Training-fitted TF-IDF ($1$--$3$g, max $2{,}500$ features) in \textbf{L3} and combined text models (\textbf{L4}) outperformed the compact lexicon, matching \citet{pool2016distant} and \citet{benedetto2023transformer} on the strength of data-driven features for morphology and campaign vocabulary.
+(3) Weak and inconclusive results matter scientifically. \texttt{LR L2 vs.\ L1a} is \textbf{inconclusive} at the page level ($[-0.012, +0.077]$, $p_{\text{Holm}}=0.054$), \texttt{RF L2} crossed zero on the Cycle~1$\rightarrow$2 check, and \texttt{LR L4} AP was slightly lower under v2 than v1 ($0.259$ vs.\ $0.274$). The \textit{Anti-Elitism/Corruption} group also had only $42.5\%$ contextual precision despite its top observed predictive contribution. Predictive usefulness therefore does not imply clean semantic construct validity.
+
+\textbf{Implications.}
+Substantively, pre-publication text can help researchers triage historical political posts for likely elevated \textit{Angry} shares, but not automate labeling. Methodologically, auditing contextual precision alongside predictive lift guards against treating broad regex counts as clean measures of theoretical constructs.
 
 \textbf{Corpus Confounds and Methodological Limitations (Direction of Bias and Fix).}
 \begin{itemize}
     \item \textit{Non-blind test reuse \& Cycle~2 text overlap:} Although Lexicon v2 was audited strictly on Dev, the primary 30\% test window had already been examined in Ex3, and Cycle~2 texts overlapped with Dev 70\% (\textbf{bias:} possible upward bias on 30\% test estimates and non-independence of Cycle~1$\rightarrow$2; \textbf{fix:} genuinely independent blind evaluation on post-2020 election waves).
     \item \textit{Single-coder Dev audit:} Because one coder annotated the 120 Dev posts, inter-rater reliability (Cohen's $\kappa$) is unavailable (\textbf{bias:} unquantified coding subjectivity of unknown direction; \textbf{fix:} independent dual coding targeting Cohen's $\kappa \ge 0.70$).
-    \item \textit{Target ambiguity and modality blindness:} Static post-level reactions confound anger \textit{at} vs.\ \textit{with} the author (e.g., coalition-realignment backlash) and omit attached images, videos, and external news links (\textbf{bias:} irreducible label noise and downward bias on recall/AP when outrage comes from visual/external cues; \textbf{fix:} multimodal encoders and offline comment-stance separation).
+    \item \textit{Target ambiguity and modality blindness:} Target ambiguity limits the semantic interpretation of the observed reaction-share labels, because aggregate reactions cannot distinguish anger directed at the author from anger directed at an external actor, event, or issue. Omitted images, videos, and external links represent missing predictive modality rather than label error, and the net direction of bias on overall ranking is not fixed a priori (\textbf{fix:} multimodal encoders and offline comment-stance separation).
     \item \textit{Hebrew morphology and homographs:} Fixed regex lists miss double prefixes (\textit{ve-ha-}, \textit{she-ha-}), verb/adjective inflections, and disambiguation of unvocalized homographs (\textbf{bias:} downward bias on L2 recall/AP and upward false-positive noise; \textbf{fix:} contextual Hebrew transformers such as AlephBERT/DictaBERT with morphological disambiguation).
-    \item \textit{Corpus concentration, accrual, and deduplication limits:} \textit{Netanyahu} contributes $15.59\%$ of cleaned posts (robustness confirmed via exclusion), March 2020 exhibits a $72.74\%$ zero-comments anomaly (unused here), the local \texttt{ILElectionData} archive lacks a recorded git commit hash (SHA-256 verified instead), and dropping non-Hebrew/zero-reaction/inactive-page rows restricts scope to active Hebrew pages. Unequal static accrual windows introduce label noise of unknown direction; the 2018--2020 three-election loop may yield optimistic estimates relative to later years; and chronological \texttt{keep="first"} deduplication prevents train-to-test leakage at the cost of dropping repeated campaign reposts, which may slightly shift repost-heavy page baselines (\textbf{fix:} accrual-controlled longitudinal snapshots, multi-year out-of-era test sets, and repost-frequency sensitivity checks).
+    \item \textit{Corpus concentration, accrual, and deduplication limits:} \textit{Netanyahu} contributes $15.59\%$ of cleaned posts (robustness checked via exclusion), March 2020 has a $72.74\%$ zero-comments anomaly (unused here), the local \texttt{ILElectionData} copy lacks a git commit hash (SHA-256 verified), and filtering restricts scope to active Hebrew pages. Unequal static accrual windows add noise of unknown direction; the 2018--2020 three-election loop may be optimistic for later years; and \texttt{keep="first"} deduplication stops train-to-test leaks while dropping repeated reposts, which may shift repost-heavy baselines (\textbf{fix:} accrual-controlled snapshots, post-2020 test sets, and repost sensitivity checks).
 \end{itemize}
 
 \textbf{Privacy, Data Minimization, and Dual-Use Ethics.}
@@ -569,10 +582,11 @@ Regarding dual-use risk \citep[cf.][Section~7]{benedetto2023transformer}, models
 
 \section{Conclusion}
 
-Predefined, literature-grounded Hebrew lexical and structural features (\textbf{L2}) receive \textbf{partial support} for improving out-of-time ranking of elevated, author-relative \textit{Angry}-reaction shares beyond metadata and length alone (three of four page-clustered CIs excluding zero; additional chronological Cycle~1$\rightarrow$2 check positive in LR and marginal in RF), while combined text models (\textbf{L4}) incorporating training-fitted TF-IDF deliver substantially stronger ranking gains.
-Dev-only human construct auditing and a 100-post paraphrased error taxonomy highlight why the feature group labeled \textit{Anti-Elitism/Corruption} shows the largest observed contribution despite limited contextual precision while standalone \textit{Out-group/Rival} lacks clear positive lift, and why surface Hebrew rules reach an observed performance limit: audience-reaction dilution, unmodeled media, target ambiguity, camp-label inversion, unvocalized homographs, and missed morphological inflections.
-These findings remain strictly predictive, non-causal, and scoped to active 2018--2020 Hebrew political Facebook pages rather than general Israeli voters or real-time deployment.
-Accordingly, a targeted next step to test---without assuming guaranteed gains---is evaluating contextual Hebrew encoders alongside multimodal post features, accrual-controlled reaction snapshots, and dual-coded construct validation on a genuinely independent post-2020 election wave.
+Predefined Hebrew lexical and structural features (\textbf{L2}) receive \textbf{partial support} for improving out-of-time ranking of elevated, author-relative \textit{Angry}-reaction shares beyond metadata and length alone. Three of four primary page-clustered CIs exclude zero (each with $p_{\text{Holm}}=0.004$), while the additional Cycle~1$\rightarrow$2 check is positive in LR and marginal in RF.
+Combined text models (\textbf{L4}) with training-fitted TF-IDF reach much stronger ranking gains.
+Dev-only human auditing and the 100-post paraphrased error analysis show that the \textit{Anti-Elitism/Corruption} group contributes most despite limited contextual precision, standalone \textit{Out-group/Rival} lacks clear positive lift, and surface Hebrew rules face clear limits from audience dilution, unmodeled media, target ambiguity, homographs, and missed inflections.
+These findings remain strictly predictive, non-causal, and limited to active 2018--2020 Hebrew political Facebook pages rather than general Israeli voters or real-time deployment.
+A clear next step to test (without assuming guaranteed gains) is evaluating contextual Hebrew encoders with multimodal features, accrual-controlled snapshots, and dual-coded validation on an independent post-2020 election wave.
 
 \bibliographystyle{apalike}
 \bibliography{references}
@@ -663,7 +677,7 @@ Nov 2026 & ACL Anthology (Follow-up) & Targeted follow-up lookup for post-2018 a
 \section{Complete Literature-Grounded Hebrew Lexicon v2 and Dev-Only Coverage}
 \label{app:lexicon_v2}
 
-Table~\ref{tab:lexicon_v2} reproduces the complete specification from \texttt{config/lexicon\_v2.json} (compile with \textbf{XeLaTeX} for native Hebrew glyphs), and Table~\ref{tab:lexicon_dev_summary} reports match coverage audited strictly on the 70\% Dev partition ($N = 8{,}313$, \texttt{2018-11-01} to \texttt{2019-11-12 UTC}, zero test access).
+Table~\ref{tab:lexicon_v2} reproduces the complete specification from \texttt{config/lexicon\_v2.json}, and Table~\ref{tab:lexicon_dev_summary} reports match coverage audited strictly on the 70\% Dev partition ($N = 8{,}313$, \texttt{2018-11-01} to \texttt{2019-11-12 UTC}, zero test access).
 
 \begin{table}[htbp]
 \centering
