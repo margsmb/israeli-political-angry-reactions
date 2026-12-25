@@ -1,0 +1,6 @@
+stage,n_rows,excluded,rule
+N0_raw,13570,0,Raw CSV (AllPosts201811_202003.csv)
+N1_non_missing,12984,586,Exclude 'No Text' & empty/invisible Unicode
+N2_hebrew,12606,378,Retain Hebrew script (<=20% Arabic)
+N3_pos_react,12090,516,Total reactions > 0
+N4_dedup,11876,214,Deduplicate Post_ID & normalized text (keep earliest)

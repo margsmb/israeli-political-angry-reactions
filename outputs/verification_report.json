@@ -1,0 +1,12 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "checks": {
+    "funnel_arithmetic": "PASS",
+    "zero_leakage_all_splits": "PASS",
+    "confusion_matrix_reconciliation": "PASS",
+    "rf_per_seed_reconciliation": "PASS",
+    "bootstrap_and_holm_bounds": "PASS",
+    "gitignore_privacy_guard": "PASS",
+    "latex_tables_exported": "PASS"
+  }
+}

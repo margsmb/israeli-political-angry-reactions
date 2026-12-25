@@ -1,0 +1,75 @@
+% Single-page Response-to-Feedback Memo (Mandatory Final Submission Gate)
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.46in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.16em}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Response-to-Feedback Memo}}\\[0.15em]
+    {\small \textbf{Project:} Predicting Elevated Angry Reactions in Israeli Political Facebook Posts \quad|\quad \textbf{Author:} Margarita Simbirsky (M.Sc.\ CS, HIT)}\\
+    {\small \textbf{Course:} Applied Research Seminar (Prof.\ Jonathan Schler) \quad|\quad \textbf{Date:} December 2026 \quad|\quad \textbf{Repo:} \url{https://github.com/margsmb/israeli-political-angry-reactions}}
+\end{center}
+\vspace{-0.45em}
+\hrule
+\vspace{0.35em}
+
+This one-page memo maps every critique from Prof.\ Schler's Ex1--Ex3 reviews (80/72/81) and the L04--L06 course guidelines to the exact change implemented (or rationale for retention) in the final Ex4 paper and reproducible GitHub repository.
+
+\vspace{0.25em}
+{\fontsize{6.7pt}{7.7pt}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Critique / Requirement} & \textbf{Source} & \textbf{Action Taken (or Rationale for Retention)} & \textbf{Where to Verify} \\
+\midrule
+Hebrew prefix-collision bug (\textit{miskena} under \textit{sakana}) & Ex1 (Prof.\ Schler) & Restricted prefixes, added explicit exclusion lists (also blocking \textit{levusha}/\textit{kvusha}, \textit{miflaget}/\textit{miflagot}, and \textit{bimkomam}/\textit{limkomam}), and audited all 221 surface tokens strictly on Dev. & \texttt{config/lexicon\_v2.json}; \texttt{outputs/lexicon\_dev\_audit.csv}; App.\ C \\
+``0 duplicates'' claim vs.\ 854 raw text duplicates & Ex1 (Prof.\ Schler) & Reconciled 13,570 unique \texttt{Post\_ID}s against 854 raw \texttt{Data}-field duplicates (584 repeats of 585 \texttt{'No Text'} + 270 exact texts); logged sequential funnel (13,570--11,876) and pre-split \texttt{keep="first"} deduplication. & Sec.\ 3.2; \texttt{outputs/funnel\_audit\_log.csv}; Sec.\ 5 (tradeoff) \\
+Unfair \texttt{RF+Text} vs.\ \texttt{LR-Meta} model comparison & Ex1 (Prof.\ Schler) & Replaced with strictly matched L0--L4 ladder holding each classifier family fixed (LR vs.\ LR; 5-seed RF vs.\ 5-seed RF) on identical splits with AP, ROC-AUC, Macro-F1, and page-clustered CIs. & Sec.\ 3.4, Sec.\ 4.1 (Table~\ref{tab:ex4_main_results}) \\
+Un-synthesized lit list, 2018 cutoff, \texttt{Schler 2020} caveat \& claim precision & Ex2 (Prof.\ Schler) & Rewrote as chronological synthesis (2016--2025) adding post-2018 predictive work (Jayawickrama 2022; Benedetto 2023; Anwar 2024); added \texttt{Schler 2020} astroturfing caveat; moved Table~1 with DOIs to App.\ A; fixed Krebs (0.135), Rathje (sharing vs.\ Angry), T\o nnesen controls, softened claims, and logged searches honestly. & Sec.\ 2.1--2.3; App.\ A (Table~\ref{tab:lit_matrix}); App.\ B (Table~\ref{tab:search_log}) \\
+Publish full predefined lexicon \& prove Dev-only audit window & Ex3 (Prof.\ Schler) & Exported every Hebrew term, English gloss, prefix/suffix rule, and exclusion in JSON and App.\ C. Locked \texttt{src/audit\_lexicon\_dev.py} to drop the 30\% test set prior to matching (221-row Dev audit, 2018-11-01--2019-11-12 UTC). & \texttt{config/lexicon\_v2.json}; Sec.\ 3.3, App.\ C (Tables~\ref{tab:lexicon_v2}--\ref{tab:lexicon_dev_summary}) \\
+Missing \textit{Out-group / Rival} category from lit review & Ex3 (Prof.\ Schler) & Added \texttt{lex\_outgroup\_rival} (15 terms/phrases; Rathje 2021, Jost 2020, Heiss 2019, Humprecht 2024), excluding neutral \textit{opposition}/\textit{coalition} labels and blocking 15 ``party'' collisions caught on Dev. & Sec.\ 2.2, Sec.\ 3.3, Sec.\ 4.3, App.\ C \\
+Ungrounded \textit{urgency} category in primary regex features & Ex3 (Prof.\ Schler) & Removed \textit{urgency} from primary Lexicon v2 so all four categories align 1:1 with Sec.\ 2.2. Retained frozen Ex3 v1 strictly for transparent side-by-side comparison. & Sec.\ 2.2, Table~\ref{tab:deviations}, Table~\ref{tab:v1_vs_v2} \\
+Honest handling of reused 30\% test set + fresh time window & Ex3 (Prof.\ Schler) & Explicitly labeled the 30\% Ex3 window a \textit{non-blind re-evaluation}. Added an untouched \textbf{blind} rolling-origin Cycle~1$\rightarrow$2 split ($N_{\text{test}}=2{,}683$, 14 pages) plus Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, 22 pages). & Abstract; Sec.\ 3.4, Sec.\ 4.1, Sec.\ 4.4 (Table~\ref{tab:ex4_robustness}) \\
+Publish clean, reproducible GitHub repo with pinned libraries & Ex3 + Class Note \#3 & Published clean repo (\url{https://github.com/margsmb/israeli-political-angry-reactions}) with \texttt{requirements.txt} (Python 3.14.0, 8 pinned libs), \texttt{scripts/reproduce\_all.py}, fixed seeds, SHA-256 provenance, and \texttt{.gitignore} blocking raw data and private coding sheets. & \texttt{README.md}; \texttt{requirements.txt}; Sec.\ 3.6; \texttt{outputs/environment\_info.json} \\
+Document full hyperparameter tuning grid & L04 / Class Note \#1 & Tuned LR $C$ (7 values) and RF \texttt{max\_depth} (5 values) independently per ladder tier (L1a--L4) with identical budgets on inner 56/14 forward validation ($6{,}647 / 1{,}641$); plotted full curves. & Sec.\ 3.4; \texttt{outputs/hyperparam\_tuning\_log.csv}; App.\ D (Fig.~\ref{fig:tuning}) \\
+Multiple-testing correction \& formal statistical tests & L04 / Class Note \#2 & Added empirical one- and two-sided bootstrap $p$-values (1,000 draws, paired post and page-clustered) with exact step-down Holm--Bonferroni correction across primary, secondary, and robustness families. & Sec.\ 3.4; \texttt{outputs/bootstrap\_ci\_and\_tests\_v2.csv}; Tables~\ref{tab:ex4_main_results}--\ref{tab:ex4_robustness} \\
+3-second main table, figures \& practical size (``so what'') & L04 / L06 & Placed $\Delta\text{AP}$ [95\% Page CI], prevalence, and $N$ directly inside Table~\ref{tab:ex4_main_results}; added 5 publication-ready figures; translated confusion matrices into alerts and false alarms per 1,000 posts. & Sec.\ 4.1--4.2; Figs.~\ref{fig:forest}--\ref{fig:per_page}; \texttt{outputs/confusion\_and\_practical\_impact.csv} \\
+Ablations, Netanyahu dominance \& human semantic audit & L06 Rubric & Executed add-one-in/leave-one-out ablations, $\mu+\{0.5,1,2\}\sigma$, min reactions $\ge 20/\ge 50$, expanding-history labels, Netanyahu-excluded check ($N_{\text{test}}=3{,}008$), per-page AP (23 pages), and 120-post Dev audit ($86.7\%$ surface, $65.5\%$ context). & Sec.\ 4.3--4.4 (Tables~\ref{tab:ex4_category_ablation}--\ref{tab:ex4_robustness}); App.\ D (Table~\ref{tab:per_page}) \\
+Upgrade error analysis to 50 FP + 50 FN; paraphrase only & L06 Slide 11 & Manually coded 100 stratified test errors (50 FP + 50 FN across 22 pages each) into mechanism taxonomy + fixability ratings ($n=99$ rated); paraphrased every example with zero verbatim quotes or commenter names. & Sec.\ 4.5 (Table~\ref{tab:error_taxonomy}); \texttt{outputs/error\_taxonomy\_summary.csv} \\
+Predictive wording, limits (bias + fix), conclusion \& AI statement & L05 / L06 Rubric & Expanded automated predictive-verb audit (0 violations across broadened causal-verb patterns); added informative narrow null, Rathje 5-axis contrast, voter-scope disclaimer, direction-of-bias + fix per limitation, 1-paragraph 4-move Conclusion, and 4-part AI-use statement. & Sec.\ 5--6; App.\ E; \texttt{src/audit\_manuscript.py} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Transparently Open Items (Not Concealed):} (1) Upstream git commit hash of local \texttt{ILElectionData} archive unverified (SHA-256 recorded in \texttt{dataset\_provenance.json}); (2) Dev semantic audit is single-coded (dual-coder Cohen's $\kappa$ noted as future work); (3) final PDF layout check pending Overleaf XeLaTeX compilation.} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.5em}
+\textbf{\small Forthcoming: Ex4 \& 28.12 Workshop Peer-Review Responses}
+\vspace{0.15em}
+
+{\fontsize{6.8pt}{7.8pt}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Critique / Suggestion} & \textbf{Reviewer} & \textbf{Planned Response / Action} & \textbf{Target Section} \\
+\midrule
+\textit{[To be completed after Ex4 feedback]} & Prof.\ Schler (Ex4) & \textit{[Insert action taken or rationale for keeping]} & \textit{[Section / Table / Slide]} \\
+\textit{[To be completed after 28.12 peer review]} & Peer Reviewer (28.12) & \textit{[Insert action taken or rationale for keeping]} & \textit{[Section / Table / Slide]} \\
+\bottomrule
+\end{tabularx}
+}
+
+\end{document}

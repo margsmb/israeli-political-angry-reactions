@@ -1,0 +1,42 @@
+# Raw dataset & verbatim text dumps (NEVER commit)
+data/
+**/AllPosts201811_202003.csv
+outputs/private_coding/
+
+# Local coding / temporary exports
+*.local.csv
+*.tmp
+
+# Python environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets & environment variables
+.env
+.env.*
+*.key
+*.pem
+*.secret
+credentials.json
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc

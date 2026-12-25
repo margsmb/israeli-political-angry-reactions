@@ -1,0 +1,8 @@
+﻿category,display_name,dev_total_matches,dev_unique_surface_tokens,dev_posts_matched,dev_post_coverage_pct,dev_excluded_hits,top_10_tokens_dev,audit_partition,audit_window_start_utc,audit_window_end_utc
+lex_outgroup_rival,Out-group / Political Rival References,1278,119,861,10.36,0,"שמאל (280), השמאל (209), ההסתה (54), הסתה (48), האויב (41), הקיצוני (31), גזענות (28), בשמאל (24), לשמאל (23), הגזענות (23)",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+lex_antielite_corrupt,"Anti-Elitism, Corruption & Delegitimization",695,68,497,5.98,0,"השחיתות (87), שוחד (64), בסכנה (47), שחיתות (46), בושה (44), בשחיתות (31), סכנה (30), המושחת (29), מושחת (22), אסון (21)",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+lex_direct_anger,Direct Anger & Negative Affect,118,34,105,1.26,0,"המזעזע (11), מקומם (10), מזעזע (10), זעם (9), ביזיון (7), הביזיון (7), כועסים (6), כעס (5), שערוריה (5), לביזיון (4)",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+excl_clusters,Exclamation clusters (!!+),66,0,57,0.69,0,"regex:!{2,}",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+quest_clusters,Question clusters (??+),25,0,24,0.29,0,"regex:\?{2,}",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+interrobang,Mixed interrobang (!? / ?!),61,0,51,0.61,0,regex:!\?|\?!,dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00
+char_flooding,Hebrew character flooding (3+ repeats),53,0,53,0.64,0,"regex:([א-ת])\1{2,}",dev_70pct_only,2018-11-01 20:33:31+00:00,2019-11-12 08:25:15+00:00

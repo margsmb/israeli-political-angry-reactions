@@ -1,0 +1,39 @@
+{
+  "run_timestamp_utc": "2026-12-22T18:33:49Z",
+  "lexicon_v2_features": [
+    "excl_clusters",
+    "quest_clusters",
+    "interrobang",
+    "char_flooding",
+    "lex_outgroup_rival",
+    "lex_antielite_corrupt",
+    "lex_direct_anger"
+  ],
+  "lexicon_v1_features": [
+    "excl_clusters",
+    "quest_clusters",
+    "interrobang",
+    "char_flooding",
+    "lex_direct_anger",
+    "lex_delegitim",
+    "lex_corruption",
+    "lex_urgency"
+  ],
+  "n_dev_eligible": 8313,
+  "dev_pos_rate": 0.0903,
+  "n_test_eligible": 3563,
+  "test_pos_rate": 0.1019,
+  "n_pages_dev_eligible": 25,
+  "n_pages_test_active": 23,
+  "test_window_start_utc": "2019-11-12 08:36:37+00:00",
+  "test_window_end_utc": "2020-03-31 16:07:57+00:00",
+  "n_boot": 1000,
+  "random_seed": 42,
+  "primary_L2_page_ci_excludes_zero_count": 3,
+  "primary_L2_holm_p_lt_005_count": 3,
+  "decision_rule_outcome": "PARTIAL_SUPPORT",
+  "error_sample_fp_count": 50,
+  "error_sample_fn_count": 50,
+  "error_sample_pages_fp": 22,
+  "error_sample_pages_fn": 22
+}

@@ -1,0 +1,161 @@
+{
+  "lexicon_version": "v2_literature_grounded",
+  "description": "Primary Ex4 Hebrew lexical and structural feature set, aligned 1:1 with the four literature-grounded predictor families in Section 2.2 of the manuscript. 'lex_urgency' (present in Ex3 v1 without a literature source) is explicitly removed.",
+  "audit_window": "Dev 70% partition ONLY (2018-11-01 to 2019-11-12 UTC; N=8,313). Zero test-set posts are read during lexicon surface auditing or exclusion curation.",
+  "word_boundaries": {
+    "left": "(?<![א-ת])",
+    "right": "(?![א-ת])"
+  },
+  "global_exclusions": [
+    "מסכנה",
+    "מסכנים",
+    "מסכנות",
+    "למסכנה",
+    "לבושה",
+    "כבושה"
+  ],
+  "lexical_categories": [
+    {
+      "feature_name": "lex_outgroup_rival",
+      "display_name": "Out-group / Political Rival References",
+      "literature_refs": [
+        "Rathje et al. (2021) [exp(b)=2.19 for Angry]",
+        "Jost et al. (2020) [out-group exclusion IRR=2.45; actor attack IRR=2.34]",
+        "Heiss et al. (2019) [competitor references]",
+        "Humprecht et al. (2024) [exclusionary rhetoric]"
+      ],
+      "rationale": "Addresses the primary predictor missing from Ex3 (conservative specification). Covers partisan camp/rival references, bloc labels, and exclusionary/adversarial out-group framing. Neutral institutional terms ('אופוזיציה', 'קואליציה') and self-referential 'ימין/ימני' are excluded for higher construct precision; 'מפלג' is restricted to exclude the 839 Dev hits of 'מפלגת/מפלגות' ('political party').",
+      "prefix_rule": "Optional single Hebrew proclitic [וכמלבשה]? on single-word stems; exact Hebrew word boundary on multiword phrases",
+      "exclusions": [
+        "מפלגת",
+        "מפלגות",
+        "המפלגות",
+        "למפלגת",
+        "במפלגת",
+        "למפלגות",
+        "במפלגות",
+        "ומפלגת",
+        "ומפלגות",
+        "שמפלגת",
+        "ממפלגות",
+        "כמפלגת",
+        "ממפלגת",
+        "שמפלגות",
+        "המפלגת"
+      ],
+      "terms": [
+        {"hebrew": "שמאל", "gloss": "the left (partisan camp)", "prefix": "[והמלכב]?", "suffix": "", "subpattern": "[והמלכב]?שמאל"},
+        {"hebrew": "שמאלני", "gloss": "leftist (inflected)", "prefix": "[והמלכב]?", "suffix": "(?:ם|ת|ות)?", "subpattern": "[והמלכב]?שמאלני(?:ם|ת|ות)?"},
+        {"hebrew": "יריב", "gloss": "rival/opponent (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ינו|י|יו|ה)?", "subpattern": "[וכמלבשה]?יריב(?:ים|ות|ינו|י|יו|ה)?"},
+        {"hebrew": "מתחר", "gloss": "competitor (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ה|ים|ות)", "subpattern": "[וכמלבשה]?מתחר(?:ה|ים|ות)"},
+        {"hebrew": "גוש חוסם", "gloss": "blocking bloc (phrase)", "prefix": "", "suffix": "", "subpattern": "גוש\\s+חוסם"},
+        {"hebrew": "ממשלת מיעוט", "gloss": "minority government (phrase)", "prefix": "", "suffix": "", "subpattern": "ממשלת\\s+מיעוט"},
+        {"hebrew": "אויב", "gloss": "enemy (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ינו|י|יו|ת)?", "subpattern": "[וכמלבשה]?אויב(?:ים|ינו|י|יו|ת)?"},
+        {"hebrew": "קיצוני", "gloss": "extremist/extreme (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ם|ת|ות)?", "subpattern": "[וכמלבשה]?קיצוני(?:ם|ת|ות)?"},
+        {"hebrew": "מסית", "gloss": "inciter (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ה|ות)?", "subpattern": "[וכמלבשה]?מסית(?:ים|ה|ות)?"},
+        {"hebrew": "הסתה", "gloss": "incitement", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?הסתה"},
+        {"hebrew": "פילוג", "gloss": "division/polarization", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?פילוג"},
+        {"hebrew": "מפלג", "gloss": "divisive (excluding 'party' forms)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים)?", "subpattern": "[וכמלבשה]?מפלג(?:ים)?"},
+        {"hebrew": "מחרימ", "gloss": "boycotter/boycotting (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ה|ות)", "subpattern": "[וכמלבשה]?מחרימ(?:ים|ה|ות)"},
+        {"hebrew": "תומכי טרור", "gloss": "terror supporters (phrase)", "prefix": "", "suffix": "", "subpattern": "תומכי\\s+טרור"},
+        {"hebrew": "גזענ", "gloss": "racist/racism (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:י|ית|ים|יות|ות)", "subpattern": "[וכמלבשה]?גזענ(?:י|ית|ים|יות|ות)"}
+      ]
+    },
+    {
+      "feature_name": "lex_antielite_corrupt",
+      "display_name": "Anti-Elitism, Corruption & Delegitimization",
+      "literature_refs": [
+        "Jost et al. (2020) [anti-elitism IRR=1.66]",
+        "Humprecht et al. (2024) [anti-elitist rhetoric]",
+        "Blassnig & Wirz (2019) [populist cues]"
+      ],
+      "rationale": "Merges Ex3's corruption and delegitimization stems with a priori anti-elitism stems while preserving targeted proclitic rules that block morphological prefix collisions (e.g., מ+סכנה = 'poor woman', ל+בושה = 'dressed').",
+      "prefix_rule": "Targeted proclitics ([והמב]?בושה, [וכלבשה]?סכנה; [וכמלבשה]? on other stems)",
+      "exclusions": [
+        "מסכנה",
+        "מסכנים",
+        "מסכנות",
+        "למסכנה",
+        "לבושה",
+        "כבושה"
+      ],
+      "terms": [
+        {"hebrew": "מושחת", "gloss": "corrupt (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ת|ית)?", "subpattern": "[וכמלבשה]?מושחת(?:ים|ות|ת|ית)?"},
+        {"hebrew": "שחיתות", "gloss": "corruption", "prefix": "[וכמלבשה]?", "suffix": "(?:ות)?", "subpattern": "[וכמלבשה]?שחיתות"},
+        {"hebrew": "שוחד", "gloss": "bribery", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?שוחד"},
+        {"hebrew": "עבריין", "gloss": "criminal/offender (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ית|ות)?", "subpattern": "[וכמלבשה]?עבריין(?:ים|ית|ות)?"},
+        {"hebrew": "בושה", "gloss": "shame (prefix-restricted)", "prefix": "[והמב]?", "suffix": "", "subpattern": "[והמב]?בושה"},
+        {"hebrew": "בגידה", "gloss": "betrayal", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?בגידה"},
+        {"hebrew": "חרפה", "gloss": "disgrace", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?חרפה"},
+        {"hebrew": "אסון", "gloss": "disaster", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?אסון"},
+        {"hebrew": "סכנה", "gloss": "danger (prefix-restricted)", "prefix": "[וכלבשה]?", "suffix": "", "subpattern": "[וכלבשה]?סכנה"},
+        {"hebrew": "אליט", "gloss": "elite/elites (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ה|ות)", "subpattern": "[וכמלבשה]?אליט(?:ה|ות)"},
+        {"hebrew": "ממסד", "gloss": "establishment", "prefix": "[וכמלבשה]?", "suffix": "(?:ית|יים)?", "subpattern": "[וכמלבשה]?ממסד(?:ית|יים)?"},
+        {"hebrew": "מאפיה", "gloss": "mafia (populist metaphor)", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?מאפיה"},
+        {"hebrew": "דיקטטור", "gloss": "dictator/dictatorship (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ה|י|ית|ים)", "subpattern": "[וכמלבשה]?דיקטטור(?:ה|י|ית|ים)"},
+        {"hebrew": "כנופיה", "gloss": "gang/clique", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?כנופיה"},
+        {"hebrew": "הון שלטון", "gloss": "capital-power nexus (phrase)", "prefix": "", "suffix": "", "subpattern": "הון[\\s-]+שלטון"}
+      ]
+    },
+    {
+      "feature_name": "lex_direct_anger",
+      "display_name": "Direct Anger & Negative Affect",
+      "literature_refs": [
+        "Bene (2017) [negative critical/attack tone]",
+        "Eberl et al. (2020) [negative sentiment]",
+        "Jost et al. (2020) [emotionalized rhetoric IRR=1.38]",
+        "Brady et al. (2017) [moral-emotional language IRR=1.20]"
+      ],
+      "rationale": "Retains Ex3's four direct-anger stems and adds high-precision morphological/indignation synonyms documented in the project's earlier Hebrew lexicon work (lexicon_v3/approved_lexicon.csv), excluding colloquial polysemous words like 'שקר' or 'בדיחה'.",
+      "prefix_rule": "Optional single Hebrew proclitic [וכמלבשה]?",
+      "exclusions": [
+        "במקומם",
+        "למקומם"
+      ],
+      "terms": [
+        {"hebrew": "זעם", "gloss": "rage/fury", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?זעם"},
+        {"hebrew": "זועם", "gloss": "furious/enraged (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ת|ות)?", "subpattern": "[וכמלבשה]?זועם(?:ים|ת|ות)?"},
+        {"hebrew": "כעס", "gloss": "anger", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?כעס"},
+        {"hebrew": "כועס", "gloss": "angry (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ת|ות)?", "subpattern": "[וכמלבשה]?כועס(?:ים|ת|ות)?"},
+        {"hebrew": "מרתיח", "gloss": "infuriating/boiling (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ה|ים|ות)?", "subpattern": "[וכמלבשה]?מרתיח(?:ה|ים|ות)?"},
+        {"hebrew": "ביזיון", "gloss": "disgrace/scandal", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?ביזיון"},
+        {"hebrew": "מקומם", "gloss": "outrageous (prefix-restricted)", "prefix": "[והש]?", "suffix": "(?:ת|ים|ות)?", "subpattern": "[והש]?מקומם(?:ת|ים|ות)?"},
+        {"hebrew": "שערוריה", "gloss": "scandal (both spellings)", "prefix": "[וכמלבשה]?", "suffix": "(?:ת|ות)?", "subpattern": "[וכמלבשה]?שערוריי?ה"},
+        {"hebrew": "גועל", "gloss": "disgust", "prefix": "[וכמלבשה]?", "suffix": "", "subpattern": "[וכמלבשה]?גועל"},
+        {"hebrew": "מזעזע", "gloss": "shocking/appalling (inflected)", "prefix": "[וכמלבשה]?", "suffix": "(?:ת|ים|ות)?", "subpattern": "[וכמלבשה]?מזעזע(?:ת|ים|ות)?"}
+      ]
+    }
+  ],
+  "structural_features": [
+    {
+      "feature_name": "excl_clusters",
+      "display_name": "Exclamation clusters (!!+)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "!{2,}"
+    },
+    {
+      "feature_name": "quest_clusters",
+      "display_name": "Question clusters (??+)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "\\?{2,}"
+    },
+    {
+      "feature_name": "interrobang",
+      "display_name": "Mixed interrobang (!? / ?!)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "!\\?|\\?!"
+    },
+    {
+      "feature_name": "char_flooding",
+      "display_name": "Hebrew character flooding (3+ repeats)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "([א-ת])\\1{2,}"
+    }
+  ],
+  "removed_from_ex3_v1": [
+    {
+      "feature_name": "lex_urgency",
+      "reason": "No supporting literature citation in Section 2.2 of the manuscript (flagged in Prof. Schler's Ex3 feedback). Retained only in config/lexicon_v1_ex3.json for transparent v1 vs v2 comparison."
+    }
+  ]
+}

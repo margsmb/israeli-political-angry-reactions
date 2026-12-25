@@ -1,0 +1,10 @@
+err_type,mechanism_code,count,n_coded_in_type,pct
+FP,supporter_rallying_dilution,26,50,52.0
+FP,empathetic_or_crisis_framing,15,50,30.0
+FP,unmodeled_sarcasm_quote_media,6,50,12.0
+FP,boundary_near_threshold,3,50,6.0
+FN,unseen_lexical_signal,33,50,66.0
+FN,unmodeled_sarcasm_quote_media,7,50,14.0
+FN,external_shock_angry_at_author,4,50,8.0
+FN,empathetic_or_crisis_framing,4,50,8.0
+FN,boundary_near_threshold,2,50,4.0

@@ -1,0 +1,17 @@
+family,model,comparison,high_level,low_level,scheme,n_valid_boot,obs_delta_AP,boot_mean_delta_AP,ci_low_2_5,ci_high_97_5,excludes_zero,p_one_sided_raw,p_two_sided_raw,p_one_sided_holm,p_two_sided_holm
+primary_L2,LR,L2_vs_L1a,L2: + Predefined Lex/Struct,L1a: Author + Time,Paired_Post,1000,0.0366,0.036,0.00962,0.06376,True,0.005,0.00999,0.005,0.00999
+primary_L2,LR,L2_vs_L1a,L2: + Predefined Lex/Struct,L1a: Author + Time,Page_Clustered,1000,0.0366,0.03896,-0.01201,0.07735,False,0.05395,0.10789,0.05395,0.10789
+primary_L2,LR,L2_vs_L1b,L2: + Predefined Lex/Struct,L1b: Author + Time + Length,Paired_Post,1000,0.0536,0.05424,0.0334,0.07895,True,0.001,0.002,0.004,0.008
+primary_L2,LR,L2_vs_L1b,L2: + Predefined Lex/Struct,L1b: Author + Time + Length,Page_Clustered,1000,0.0536,0.05472,0.03237,0.07784,True,0.001,0.002,0.004,0.008
+primary_L2,RF,L2_vs_L1a,L2: + Predefined Lex/Struct,L1a: Author + Time,Paired_Post,1000,0.06842,0.06972,0.03823,0.10064,True,0.001,0.002,0.004,0.008
+primary_L2,RF,L2_vs_L1a,L2: + Predefined Lex/Struct,L1a: Author + Time,Page_Clustered,1000,0.06842,0.06875,0.03081,0.11109,True,0.001,0.002,0.004,0.008
+primary_L2,RF,L2_vs_L1b,L2: + Predefined Lex/Struct,L1b: Author + Time + Length,Paired_Post,1000,0.04956,0.05077,0.02832,0.07323,True,0.001,0.002,0.004,0.008
+primary_L2,RF,L2_vs_L1b,L2: + Predefined Lex/Struct,L1b: Author + Time + Length,Page_Clustered,1000,0.04956,0.04734,0.02437,0.06745,True,0.002,0.004,0.004,0.008
+secondary_L4,LR,L4_vs_L1a,L4: Full (Lex/Struct + TF-IDF),L1a: Author + Time,Paired_Post,1000,0.12225,0.12276,0.08321,0.15984,True,0.001,0.002,0.004,0.008
+secondary_L4,LR,L4_vs_L1a,L4: Full (Lex/Struct + TF-IDF),L1a: Author + Time,Page_Clustered,1000,0.12225,0.12363,0.08503,0.16454,True,0.001,0.002,0.004,0.008
+secondary_L4,LR,L4_vs_L1b,L4: Full (Lex/Struct + TF-IDF),L1b: Author + Time + Length,Paired_Post,1000,0.13925,0.141,0.10457,0.17803,True,0.001,0.002,0.004,0.008
+secondary_L4,LR,L4_vs_L1b,L4: Full (Lex/Struct + TF-IDF),L1b: Author + Time + Length,Page_Clustered,1000,0.13925,0.13939,0.10135,0.17349,True,0.001,0.002,0.004,0.008
+secondary_L4,RF,L4_vs_L1a,L4: Full (Lex/Struct + TF-IDF),L1a: Author + Time,Paired_Post,1000,0.14479,0.14633,0.10953,0.18726,True,0.001,0.002,0.004,0.008
+secondary_L4,RF,L4_vs_L1a,L4: Full (Lex/Struct + TF-IDF),L1a: Author + Time,Page_Clustered,1000,0.14479,0.14407,0.08629,0.20371,True,0.001,0.002,0.004,0.008
+secondary_L4,RF,L4_vs_L1b,L4: Full (Lex/Struct + TF-IDF),L1b: Author + Time + Length,Paired_Post,1000,0.12592,0.12738,0.09286,0.16815,True,0.001,0.002,0.004,0.008
+secondary_L4,RF,L4_vs_L1b,L4: Full (Lex/Struct + TF-IDF),L1b: Author + Time + Length,Page_Clustered,1000,0.12592,0.12266,0.08501,0.16147,True,0.001,0.002,0.004,0.008

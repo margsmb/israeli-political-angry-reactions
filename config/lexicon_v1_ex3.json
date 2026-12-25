@@ -1,0 +1,97 @@
+{
+  "lexicon_version": "v1_ex3_pilot",
+  "description": "Exact machine-readable reproduction of the Ex3 pilot Hebrew lexicon from methodology_experiment_L03.py. Kept solely for transparent v1 vs v2 side-by-side comparison in Ex4.",
+  "audit_note": "In Ex3, surface audits ran across 100% of df_clean; Ex4 strictly audits v2 on the 70% Dev partition only.",
+  "word_boundaries": {
+    "left": "(?<![א-ת])",
+    "right": "(?![א-ת])"
+  },
+  "global_exclusions": [
+    "מסכנה",
+    "מסכנים",
+    "מסכנות",
+    "למסכנה",
+    "לבושה",
+    "כבושה"
+  ],
+  "lexical_categories": [
+    {
+      "feature_name": "lex_direct_anger",
+      "display_name": "Direct Anger (Ex3 v1)",
+      "literature_refs": ["Bene (2017)", "Eberl et al. (2020)", "Jost et al. (2020)"],
+      "pattern": "(?<![א-ת])[וכמלבשה]?(?:זעם|כעס|מרתיח|ביזיון)(?![א-ת])",
+      "prefix_rule": "Optional single Hebrew proclitic [וכמלבשה]?",
+      "terms": [
+        {"hebrew": "זעם", "gloss": "rage/fury", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "כעס", "gloss": "anger", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "מרתיח", "gloss": "infuriating/boiling", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "ביזיון", "gloss": "disgrace/scandal", "prefix": "[וכמלבשה]?", "suffix": ""}
+      ]
+    },
+    {
+      "feature_name": "lex_delegitim",
+      "display_name": "Delegitimization (Ex3 v1)",
+      "literature_refs": ["Jost et al. (2020)", "Humprecht et al. (2024)"],
+      "pattern": "(?<![א-ת])(?:[והמב]?בושה|[וכמלבשה]?(?:בגידה|חרפה|אסון)|[וכלבשה]?סכנה)(?![א-ת])",
+      "prefix_rule": "Targeted proclitics per stem ([והמב]?בושה, [וכלבשה]?סכנה, [וכמלבשה]? others)",
+      "terms": [
+        {"hebrew": "בושה", "gloss": "shame", "prefix": "[והמב]?", "suffix": ""},
+        {"hebrew": "בגידה", "gloss": "betrayal", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "חרפה", "gloss": "disgrace", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "אסון", "gloss": "disaster", "prefix": "[וכמלבשה]?", "suffix": ""},
+        {"hebrew": "סכנה", "gloss": "danger", "prefix": "[וכלבשה]?", "suffix": ""}
+      ]
+    },
+    {
+      "feature_name": "lex_corruption",
+      "display_name": "Corruption & Bribery (Ex3 v1)",
+      "literature_refs": ["Jost et al. (2020)", "Humprecht et al. (2024)"],
+      "pattern": "(?<![א-ת])[וכמלבשה]?(?:מושחת|שחיתות|שוחד|עבריין)(?:ים|ות|ת|ית)?(?![א-ת])",
+      "prefix_rule": "Optional single Hebrew proclitic [וכמלבשה]?",
+      "terms": [
+        {"hebrew": "מושחת", "gloss": "corrupt", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ת|ית)?"},
+        {"hebrew": "שחיתות", "gloss": "corruption", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ת|ית)?"},
+        {"hebrew": "שוחד", "gloss": "bribery", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ת|ית)?"},
+        {"hebrew": "עבריין", "gloss": "criminal/offender", "prefix": "[וכמלבשה]?", "suffix": "(?:ים|ות|ת|ית)?"}
+      ]
+    },
+    {
+      "feature_name": "lex_urgency",
+      "display_name": "Urgency (Ex3 v1 — removed in v2)",
+      "literature_refs": ["None in Ex3 Section 2.2 (removed from primary v2)"],
+      "pattern": "(?<![א-ת])(?:להתעורר|קו אדום|לא נשתוק)(?![א-ת])",
+      "prefix_rule": "Exact phrase boundary only",
+      "terms": [
+        {"hebrew": "להתעורר", "gloss": "wake up", "prefix": "", "suffix": ""},
+        {"hebrew": "קו אדום", "gloss": "red line", "prefix": "", "suffix": ""},
+        {"hebrew": "לא נשתוק", "gloss": "we will not stay silent", "prefix": "", "suffix": ""}
+      ]
+    }
+  ],
+  "structural_features": [
+    {
+      "feature_name": "excl_clusters",
+      "display_name": "Exclamation clusters (!!+)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "!{2,}"
+    },
+    {
+      "feature_name": "quest_clusters",
+      "display_name": "Question clusters (??+)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "\\?{2,}"
+    },
+    {
+      "feature_name": "interrobang",
+      "display_name": "Mixed interrobang (!? / ?!)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "!\\?|\\?!"
+    },
+    {
+      "feature_name": "char_flooding",
+      "display_name": "Hebrew character flooding (3+ repeats)",
+      "literature_refs": ["Pool & Nissim (2016)", "Bene (2017)"],
+      "pattern": "([א-ת])\\1{2,}"
+    }
+  ]
+}

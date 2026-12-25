@@ -1,0 +1,17 @@
+model,level,scheme,obs_AP,ci_low_2_5,ci_high_97_5
+LR,L1a: Author + Time,Paired_Post,0.13698,0.11895,0.16672
+LR,L1b: Author + Time + Length,Paired_Post,0.11997,0.10567,0.14029
+LR,L2: + Predefined Lex/Struct,Paired_Post,0.17358,0.14925,0.20579
+LR,L4: Full (Lex/Struct + TF-IDF),Paired_Post,0.25923,0.22296,0.30233
+RF,L1a: Author + Time,Paired_Post,0.11792,0.10223,0.14129
+RF,L1b: Author + Time + Length,Paired_Post,0.13678,0.11924,0.1614
+RF,L2: + Predefined Lex/Struct,Paired_Post,0.18635,0.16044,0.21989
+RF,L4: Full (Lex/Struct + TF-IDF),Paired_Post,0.26271,0.22817,0.30955
+LR,L1a: Author + Time,Page_Clustered,0.13698,0.08168,0.22509
+LR,L1b: Author + Time + Length,Page_Clustered,0.11997,0.08268,0.17788
+LR,L2: + Predefined Lex/Struct,Page_Clustered,0.17358,0.13453,0.22869
+LR,L4: Full (Lex/Struct + TF-IDF),Page_Clustered,0.25923,0.19807,0.33126
+RF,L1a: Author + Time,Page_Clustered,0.11792,0.08521,0.16342
+RF,L1b: Author + Time + Length,Page_Clustered,0.13678,0.09955,0.2013
+RF,L2: + Predefined Lex/Struct,Page_Clustered,0.18635,0.13889,0.24099
+RF,L4: Full (Lex/Struct + TF-IDF),Page_Clustered,0.26271,0.2029,0.32761

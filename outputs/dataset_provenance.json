@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/jschler/ILElectionData",
+  "archive_file": "dataset/posts/AllPosts201811_202003.csv.zip",
+  "local_path": "data/raw/AllPosts201811_202003.csv",
+  "git_ref": "master",
+  "commit_hash": "unverified_local_copy_set_via_--commit-hash_or_--download",
+  "sha256": "ea3015cbf4fe8f34318652911f1aa8868287e9c05b158425116d8b0b36507109",
+  "size_bytes": 9587483,
+  "row_count": 13570,
+  "verified_at_utc": "2026-12-22T18:09:12.342536+00:00"
+}

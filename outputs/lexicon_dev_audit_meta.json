@@ -1,0 +1,18 @@
+{
+  "lexicon_version": "v2_literature_grounded",
+  "audit_partition": "dev_70pct_only",
+  "dev_n_posts": 8313,
+  "dev_window_start_utc": "2018-11-01 20:33:31+00:00",
+  "dev_window_end_utc": "2019-11-12 08:25:15+00:00",
+  "unfiltered_prefix_collisions_dev": {
+    "מסכנה": 0,
+    "מסכנים": 0,
+    "מסכנות": 0,
+    "למסכנה": 0,
+    "לבושה": 1,
+    "כבושה": 0
+  },
+  "semantic_audit_sample_size": 120,
+  "per_category_sample_target": 40,
+  "random_seed": 42
+}

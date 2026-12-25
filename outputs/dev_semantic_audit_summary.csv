@@ -1,0 +1,4 @@
+category,n_sampled,n_coded_match,surface_precision,n_coded_context,contextual_precision,n_dual_coded,cohens_kappa_match
+lex_antielite_corrupt,40,40,0.8,40,0.425,0,
+lex_direct_anger,40,40,0.975,39,0.7692,0,
+lex_outgroup_rival,40,40,0.825,40,0.775,0,

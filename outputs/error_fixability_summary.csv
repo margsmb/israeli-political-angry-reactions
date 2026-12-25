@@ -1,0 +1,7 @@
+err_type,fixable_or_label_noise,count,n_coded_in_type,pct
+FP,label_noise_or_shock,24,49,48.98
+FP,fixable_feature,19,49,38.78
+FP,modality_gap,6,49,12.24
+FN,fixable_feature,35,50,70.0
+FN,label_noise_or_shock,9,50,18.0
+FN,modality_gap,6,50,12.0
