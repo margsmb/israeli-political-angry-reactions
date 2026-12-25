@@ -9,10 +9,13 @@
   \providecommand{\texthebrew}[1]{[Hebrew term]}
 \else
   \usepackage{fontspec}
-  \usepackage{polyglossia}
-  \setdefaultlanguage{english}
-  \setotherlanguage{hebrew}
   \newfontfamily\hebrewfont[Script=Hebrew]{DejaVu Sans}
+  \ifXeTeX
+    \TeXXeTstate=1
+    \newcommand{\texthebrew}[1]{{\hebrewfont\beginR #1\endR}}
+  \else
+    \newcommand{\texthebrew}[1]{{\hebrewfont\textdir TRT #1}}
+  \fi
 \fi
 
 \usepackage[margin=0.72in]{geometry}
@@ -414,7 +417,7 @@ Because only a single coder annotated the Dev sample, inter-annotator Cohen's $\
 \midrule
 \textbf{Overall (3 lexical categories)} & \textbf{120} & \textbf{120} & \textbf{0.867 (104/120)} & \textbf{119} & \textbf{0.655 (78/119)} \\
 \bottomrule
-\multicolumn{6}{@{}l}{\scriptsize $^\dagger$One post (\texttt{DEV\_110}) marked unclear by the coder and left blank for contextual alignment; not imputed.}
+\multicolumn{6}{@{}p{0.85\textwidth}@{}}{\scriptsize $^\dagger$One post (\texttt{DEV\_110}) marked unclear by the coder and left blank for contextual alignment; not imputed.}
 \end{tabular}
 \end{table}
 
@@ -424,8 +427,8 @@ Table~\ref{tab:ex4_robustness} and Figure~\ref{fig:ablation} (Panel B) show that
 \begin{itemize}
     \item \textbf{Thresholds \& Volume Filters:} All page-clustered CIs stay strictly positive across $\mu + 0.5\sigma$ ($+0.057 / +0.050$), $\mu + 1.0\sigma$ ($+0.054 / +0.050$), and $\mu + 2.0\sigma$ ($+0.035 / +0.038$), as well as after dropping low-denominator posts ($\ge 20$: $+0.056 / +0.053$; $\ge 50$: $+0.057 / +0.053$; all $p_{\text{Holm}} \le 0.006$).
     \item \textbf{Alternative Splits \& Expanding History:} $60/40$ ($+0.044 / +0.047$), $80/20$ ($+0.053 / +0.045$), and point-in-time \texttt{shift(1)} expanding-history training labels ($N_{\text{train}}=8{,}024$: LR $+0.056$, RF $+0.046$; all $p_{\text{Holm}} \le 0.004$) all hold.
-    \item \textbf{Untouched Blind Cycle 1$\rightarrow$2 & Cycles 1+2$\rightarrow$3:} On the fresh \textbf{blind} Election Cycle~1$\rightarrow$2 window ($N_{\text{test}}=2{,}683$, $14$ pages), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are strongly positive ($p_{\text{Holm}}=0.004$).
-    \item \textbf{Netanyahu-Dominance & Per-Page Breadth:} Removing \textit{Benjamin Netanyahu} ($15.59\%$ of $N_4$; re-split $N_{\text{train}}=7{,}017$, $N_{\text{test}}=3{,}008$, $22$ pages) leaves positive, significant gains (LR $+0.042$ $[+0.027, +0.060]$, $p_{\text{Holm}}=0.002$; RF $+0.036$ $[+0.014, +0.054]$, $p_{\text{Holm}}=0.004$), confirming that the lift is not a single-page artifact. Across the $23$ test pages (Fig.~\ref{fig:per_page}), \textbf{L2 outperforms L1b on 20/23 pages ($87.0\%$) in LR and 16/23 pages ($69.6\%$) in RF}.
+    \item \textbf{Untouched Blind Cycle 1$\rightarrow$2 \& Cycles 1+2$\rightarrow$3:} On the fresh \textbf{blind} Election Cycle~1$\rightarrow$2 window ($N_{\text{test}}=2{,}683$, $14$ pages), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are strongly positive ($p_{\text{Holm}}=0.004$).
+    \item \textbf{Netanyahu-Dominance \& Per-Page Breadth:} Removing \textit{Benjamin Netanyahu} ($15.59\%$ of $N_4$; re-split $N_{\text{train}}=7{,}017$, $N_{\text{test}}=3{,}008$, $22$ pages) leaves positive, significant gains (LR $+0.042$ $[+0.027, +0.060]$, $p_{\text{Holm}}=0.002$; RF $+0.036$ $[+0.014, +0.054]$, $p_{\text{Holm}}=0.004$), confirming that the lift is not a single-page artifact. Across the $23$ test pages (Fig.~\ref{fig:per_page}), \textbf{L2 outperforms L1b on 20/23 pages ($87.0\%$) in LR and 16/23 pages ($69.6\%$) in RF}.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -497,7 +500,7 @@ Upgrading Ex3's $30$-post sample, Table~\ref{tab:error_taxonomy} summarizes $50$
 \caption{Mechanism-Based Taxonomy Across 100 Stratified LR-L2 Test Errors (50 FP + 50 FN across 22 Active Pages Each). Fixability counts reflect explicitly coded rows ($n_{\text{FP}}=49$, $n_{\text{FN}}=50$; 1 FP unrated). Source: \texttt{outputs/error\_taxonomy\_summary.csv}, \texttt{error\_fixability\_summary.csv}.}
 \label{tab:error_taxonomy}
 \scriptsize
-\begin{tabular}{@{} l l c c l @{}}
+\begin{tabularx}{\textwidth}{@{} l l c c >{\raggedright\arraybackslash}X @{}}
 \toprule
 \textbf{Error} & \textbf{Mechanism} & \textbf{Count} & \textbf{Pct.} & \textbf{Paraphrased Illustrative Pattern (No Verbatim Quotes)} \\
 \midrule
@@ -512,9 +515,9 @@ FN & External shock / ``Angry AT author'' & 4 / 50 & 8.0\% & Conciliatory coalit
 FN & Empathetic / social-crisis framing & 4 / 50 & 8.0\% & Calmly worded narratives on healthcare wait times, elderly poverty, or environmental complaints eliciting shared outrage (4 pages) \\
 FN & Boundary / near-cutoff noise & 2 / 50 & 4.0\% & Positive or routine posts landing tenths of a percentage point above the author's frozen threshold (2 pages) \\
 \midrule
-\multicolumn{5}{@{}l}{\scriptsize \textbf{Fixability Summary ($n=99$ rated):} FP --- label noise/shock $24/49$ ($49.0\%$), fixable feature $19/49$ ($38.8\%$), modality gap $6/49$ ($12.2\%$). FN --- fixable feature $35/50$ ($70.0\%$), label noise/shock $9/50$ ($18.0\%$), modality gap $6/50$ ($12.0\%$).} \\
+\multicolumn{5}{@{}p{\textwidth}@{}}{\scriptsize \textbf{Fixability Summary ($n=99$ rated):} FP --- label noise/shock $24/49$ ($49.0\%$), fixable feature $19/49$ ($38.8\%$), modality gap $6/49$ ($12.2\%$). FN --- fixable feature $35/50$ ($70.0\%$), label noise/shock $9/50$ ($18.0\%$), modality gap $6/50$ ($12.0\%$).} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Two sharp diagnostic insights emerge from these $100$ errors.
@@ -652,7 +655,7 @@ Table~\ref{tab:lexicon_v2} reproduces the complete specification from \texttt{co
 \centering
 \caption{Complete Literature-Grounded Hebrew Lexicon v2 Specification (Audited Strictly on Dev 70\%)}
 \label{tab:lexicon_v2}
-\scriptsize
+\fontsize{6.2pt}{7.2pt}\selectfont
 \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
 \toprule
 \textbf{Category (Feature)} & \textbf{Literature Grounding} & \textbf{Terms (English Gloss, Prefix/Suffix Rule)} & \textbf{Exclusions} \\
