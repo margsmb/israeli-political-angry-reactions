@@ -47,6 +47,18 @@
 \setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{2pt}
 \setlength{\belowcaptionskip}{0pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 \title{\vspace{-1.4em}\textbf{Predicting Elevated Angry Reactions in Israeli Political Facebook Posts}\\[0.25em]
 \large Applied Research Seminar --- Final Report (Literature Review, Methodology, and Experiments)}
@@ -163,7 +175,7 @@ All remaining $25$ pages satisfied training eligibility ($n_{p,\text{train}} \ge
 Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabbay}, $478$ Dev / $0$ Test; \textit{Tzipi Livni}, $100$ Dev / $0$ Test), leaving \textbf{$23$ active test pages}.
 \textit{Benjamin Netanyahu} accounts for $1{,}851 / 11{,}876$ cleaned posts ($15.59\%$; $1{,}304$ Dev, $547$ Test), motivating the explicit dominance check in Section~4.4.
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \vspace{-0.2em}
 \resizebox{\textwidth}{!}{%
@@ -234,7 +246,7 @@ We report empirical one- and two-sided bootstrap $p$-values with exact step-down
 
 Table~\ref{tab:deviations} records every intentional deviation from Ex3 to Ex4 alongside its rationale.
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Explicit Deviations from the Ex3 Pilot (81/100) to the Final Ex4 Experimental Package.}
 \label{tab:deviations}
@@ -272,7 +284,7 @@ Full-text models (\textbf{L4}) outperform both non-lexical baselines across all 
 Per-seed RF logs (\texttt{outputs/rf\_per\_seed\_log\_v2.csv}) show zero overlap across all five ladder tiers (L1a: $0.1174$--$0.1185$; L1b: $0.1347$--$0.1385$; L2: $0.1848$--$0.1882$; L3: $0.2374$--$0.2462$; L4: $0.2582$--$0.2697$).
 Figures~\ref{fig:forest} and~\ref{fig:pr_curves} visualize the paired page-clustered effect sizes and precision--recall tradeoffs.
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Predefined Hebrew Lexicon v2 Out-of-Time Results on Held-Out 30\% Window ($N=3{,}563$, 23 active pages, prevalence $10.19\%$): $\Delta$AP Reported Directly with 95\% Page-Clustered Bootstrap CIs. \textit{Note: Non-blind re-evaluation of the Ex3 pilot test window.} Source: \texttt{outputs/ex4\_baseline\_ladder\_v2.csv}, \texttt{bootstrap\_ci\_and\_tests\_v2.csv}.}
 \label{tab:ex4_main_results}
@@ -298,7 +310,7 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 }
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \includegraphics[width=0.78\textwidth]{fig1_forest_delta_ap.pdf}
 \vspace{-0.4em}
@@ -306,7 +318,7 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 \label{fig:forest}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \includegraphics[width=0.78\textwidth]{fig2_pr_curves_L0_L4.pdf}
 \vspace{-0.4em}
@@ -320,7 +332,7 @@ Replacing v1 with v2 improves primary \textbf{L2} in both LR (AP $0.169 \rightar
 However, LR \textbf{L4} AP is \textbf{lower} under v2 than under v1 ($0.259$ vs.\ $0.274$, $\Delta\text{AP}$ vs.\ L1b $+0.139$ vs.\ $+0.154$), even though v2 achieves higher LR \textbf{L4} ROC-AUC ($0.741$ vs.\ $0.736$).
 This trade-off suggests that the dropped \textit{urgency} tokens carried small ranking signal inside the high-recall tail of sparse linear combinations with TF-IDF; we retain v2 as primary strictly for literature alignment.
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Side-by-Side Comparison of Ex3 Lexicon v1 vs.\ Literature-Grounded Lexicon v2 on the Same Non-Blind 30\% Test Window (12 Nov 2019 -- 31 Mar 2020). Source: \texttt{outputs/ex4\_v1\_vs\_v2\_comparison.csv}.}
 \label{tab:v1_vs_v2}
@@ -371,7 +383,7 @@ Contrary to expectations from US English literature \citep{rathje2021outgroup}, 
 \textit{Direct Anger} contributes modestly in combination (leave-one-out: LR $-0.011$ $[-0.023, -0.003]$, RF $-0.011$ $[-0.023, -0.001]$), and \textit{Expressive Punctuation/Flooding} yields a small positive add-one-in lift in LR ($+0.010$ $[+0.000, +0.027]$, $p_{\text{Holm}}=0.040$).
 In contrast, \textbf{\textit{Out-group/Rival} references alone yield null lift} (LR $+0.013$ $[-0.009, +0.034]$, $p_{\text{Holm}}=0.208$; RF $+0.000$ $[-0.021, +0.007]$, $p_{\text{Holm}}=0.599$), and dropping it leaves RF AP virtually unchanged ($+0.002$ $[-0.006, +0.011]$).
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Feature-Category Ablation for Literature-Grounded Lexicon v2 ($N=3{,}563$, 23 pages): Add-One-In ($\Delta$AP vs.\ L1b) and Leave-One-Out ($\Delta$AP vs.\ full L2) with 95\% Page-Clustered CIs and Holm-Adjusted One-Sided $p$-Values. Note: one-sided $p_{\text{Holm}}$ tests $\Delta\text{AP} > 0$, so negative leave-one-out drops correspond to $p_{\text{Holm}} \approx 1.000$ (their magnitude and CI indicate harm when removed). Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
 \label{tab:ex4_category_ablation}
@@ -410,7 +422,7 @@ Overall morphological surface precision is high ($104 / 120 = 86.7\%$), but cont
 Two important construct gaps emerge: (i) \textit{Anti-Elitism/Corruption} achieved only \textbf{$42.5\%$ contextual precision} ($17/40$), largely because broad terms such as \textit{ason} (``disaster'') and \textit{sakana} (``danger'') frequently appeared in non-anti-elitist security, memorial, or policy warnings; and (ii) \textit{Out-group/Rival} non-matches concentrated on partisan camp labels (\textit{smol}/``the left''), which left-wing pages used as positive in-group self-identifiers rather than out-group attacks.
 Because only a single coder annotated the Dev sample, inter-annotator Cohen's $\kappa$ could not be computed (Section~5).
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Manual Construct-Validity Audit of Lexicon v2 on 120 Stratified Development-Set Posts ($40$ per Lexical Category; Single Coder, Zero Test Posts). Source: \texttt{outputs/dev\_semantic\_audit\_summary.csv}.}
 \label{tab:semantic_audit}
@@ -439,7 +451,7 @@ Table~\ref{tab:ex4_robustness} and Figure~\ref{fig:ablation} (Panel B) show that
     \item \textbf{Netanyahu-Dominance \& Per-Page Breadth:} Removing \textit{Benjamin Netanyahu} ($15.59\%$ of $N_4$; re-split $N_{\text{train}}=7{,}017$, $N_{\text{test}}=3{,}008$, $22$ pages) leaves positive, significant gains (LR $+0.042$ $[+0.027, +0.060]$, $p_{\text{Holm}}=0.002$; RF $+0.036$ $[+0.014, +0.054]$, $p_{\text{Holm}}=0.004$), confirming that the lift is not a single-page artifact. Across the $23$ test pages (Fig.~\ref{fig:per_page}), \textbf{L2 outperforms L1b on 20/23 pages ($87.0\%$) in LR and 16/23 pages ($69.6\%$) in RF}.
 \end{itemize}
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Robustness of Predefined Lexicon v2 (L2 vs.\ L1b) Across Thresholds, Minimum Reaction Volumes, Election Cycles (Including Blind Cycle 1$\rightarrow$2), and Netanyahu-Excluded Checks. Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
 \label{tab:ex4_robustness}
@@ -483,7 +495,7 @@ Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \includegraphics[width=0.82\textwidth]{fig3_ablation_and_robustness.pdf}
 \vspace{-0.4em}
@@ -491,7 +503,7 @@ Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive
 \label{fig:ablation}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \includegraphics[width=0.78\textwidth]{fig4_per_page_ap.pdf}
 \vspace{-0.4em}
@@ -504,7 +516,7 @@ Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive
 Upgrading Ex3's $30$-post sample, Table~\ref{tab:error_taxonomy} summarizes $50$ False Positives and $50$ False Negatives of \textbf{LR L2} stratified across $22$ active test pages each (\texttt{outputs/error\_taxonomy\_summary.csv}; fixability ratings in \texttt{outputs/error\_fixability\_summary.csv}, $n=99$ rated with $1$ FP blank).
 \textit{Privacy note:} In accordance with course privacy guidelines, every illustrative case below is \textbf{paraphrased} with zero verbatim post quotes and zero commenter names.
 
-\begin{table}[htbp]
+\begin{table}[htb!]
 \centering
 \caption{Mechanism-Based Taxonomy Across 100 Stratified LR-L2 Test Errors (50 FP + 50 FN across 22 Active Pages Each). Fixability counts reflect explicitly coded rows ($n_{\text{FP}}=49$, $n_{\text{FN}}=50$; 1 FP unrated). Source: \texttt{outputs/error\_taxonomy\_summary.csv}, \texttt{error\_fixability\_summary.csv}.}
 \label{tab:error_taxonomy}
