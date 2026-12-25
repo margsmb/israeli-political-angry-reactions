@@ -61,7 +61,7 @@
 \makeatother
 
 \title{\vspace{-1.4em}\textbf{Predicting Elevated Angry Reactions in Israeli Political Facebook Posts}\\[0.25em]
-\large Applied Research Seminar --- Final Report (Literature Review, Methodology, and Experiments)}
+\large Applied Research Seminar --- Final Report}
 \author{Margarita Simbirsky \quad|\quad Holon Institute of Technology (HIT) \\
 {\small Advisor: Prof.\ Jonathan Schler \quad|\quad Repository: \repourl}}
 \date{\vspace{-0.8em}December 2026}
@@ -214,7 +214,7 @@ Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabba
 \node[box, right=of clean] (lex) {\textbf{3. Dev-Only Lexicon v2}\\4 lit-grounded cats\\(no urgency); 120-post\\human Dev audit};
 \node[box, right=of lex] (split) {\textbf{4. Splits \& Tuning}\\70/30 + Chrono C1$\rightarrow$C2\\Inner 56/14 matched\\grid per tier (L1a--L4)};
 \node[box, right=of split] (eval) {\textbf{5. Matched Models}\\L0--L4 LR \& 5-seed RF\\Frozen $\mu_{\text{tr}}+1\sigma_{\text{tr}}$\\95\% CIs + Holm $p$};
-\node[box, right=of eval] (audit) {\textbf{6. Robustness \& QA}\\Ablations, $\sigma$, no-Bibi,\\50 FP + 50 FN audit,\\verify\_all\_numbers.py};
+\node[box, right=of eval] (audit) {\textbf{6. Robustness \& QA}\\Ablations, $\sigma$, Netanyahu-excl.,\\50 FP + 50 FN audit,\\verify\_all\_numbers.py};
 \draw[arr] (raw) -- (clean);
 \draw[arr] (clean) -- (lex);
 \draw[arr] (lex) -- (split);
@@ -279,7 +279,7 @@ Table~\ref{tab:deviations} records every intentional deviation from Ex3 to Ex4 a
 
 \begin{table}[htb!]
 \centering
-\caption{Explicit Deviations from the Ex3 Pilot (81/100) to the Final Ex4 Experimental Package.}
+\caption{Methodological Revisions Following the Ex3 Pilot.}
 \label{tab:deviations}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}X @{}}
@@ -288,17 +288,17 @@ Table~\ref{tab:deviations} records every intentional deviation from Ex3 to Ex4 a
 \midrule
 Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missing out-group & 3 literature-grounded lexical categories (adding \textit{Out-group/Rival}; dropping \textit{urgency}) + 4 structural & Align 1:1 with Section~2.2 literature; address Prof.\ Schler critique \\
 Prefix-collision exclusions & Classic exclusions only (\textit{miskena}, \textit{levusha}, \textit{kvusha}) & Added \textit{miflaget/miflagot} and \textit{bimkomam/limkomam} exclusions; Dev-only script lock & Caught strictly on Dev audit prior to freezing v2 \\
-Hyperparameter tuning & Shared $C=2.0$, $d=16$ across all ladder levels & Independent matched grid per level (\texttt{LR C} 7 values; \texttt{RF depth} 5 values) & Equal tuning budget per tier (L04 / class note) \\
+Hyperparameter tuning & Shared $C=2.0$, $d=16$ across all ladder levels & Independent matched grid per level (\texttt{LR C} 7 values; \texttt{RF depth} 5 values) & Equal tuning budget per tier \\
 Multiple-testing correction & Bootstrap 95\% CIs without Holm adjustment & Empirical bootstrap $p$-values + step-down Holm--Bonferroni correction & Control family-wise error across comparisons \\
 Temporal validation & Single 70/30 split + 60/40, 80/20 checks & Adds Cycle 1$\rightarrow$2 (chrono check), Cycles 1+2$\rightarrow$3, Netanyahu-excluded, $\ge 20/\ge 50$ reactions & Check temporal consistency (non-independent of Dev) and page dominance \\
-Human audits & 30-post test error review ($15$ FP + $15$ FN); no semantic audit & 120-post Dev semantic audit + stratified 100-post ($50$ FP + $50$ FN) test taxonomy & Construct validity and L06 error-analysis standard \\
+Human audits & 30-post test error review ($15$ FP + $15$ FN); no semantic audit & 120-post Dev semantic audit + stratified 100-post ($50$ FP + $50$ FN) test taxonomy & Construct validity and stratified error diagnosis \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Compute Environment, Pinned Libraries, and Reproducibility}
 
-All experiments run deterministically (global seed $42$; RF seeds $42$--$46$) on Windows 11 (16 CPUs, 31.36 GB RAM) in \textbf{Python 3.14.0} with pinned packages recorded in \texttt{requirements.txt} and \texttt{outputs/environment\_info.json}:
+All experiments were conducted on a Windows 11 workstation with 16 logical processors and 31.36 GiB of OS-visible RAM (\texttt{outputs/environment\_info.json}) in \textbf{Python 3.14.0} with pinned packages recorded in \texttt{requirements.txt}. Fixed random seeds were used (global seed $42$; RF seeds $42$--$46$), though exact bit-level determinism across hardware or library versions is not assumed:
 \texttt{pandas==3.1.2}, \texttt{numpy==2.5.5}, \texttt{scikit-learn==1.10.0}, \texttt{scipy==1.18.1}, \texttt{matplotlib==3.11.2}, \texttt{seaborn==0.13.2}, \texttt{statsmodels==0.15.0}, and \texttt{pytest==9.2.0}.
 Running \texttt{python scripts/reproduce\_all.py} reproduces all data audits, models, robustness checks, figures, coding sheets, and verification checks end-to-end.
 All raw corpus files (\texttt{data/}) and private manual-coding files (\texttt{outputs/private\_coding/}) are strictly excluded via \texttt{.gitignore} and verified with \texttt{git check-ignore}.
