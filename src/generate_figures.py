@@ -51,8 +51,8 @@ plt.rcParams.update(
 
 def _save_both(fig: plt.Figure, stem: str, out_dir: Path = FIG_DIR) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.18)
-    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(out_dir / f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.25)
+    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
@@ -102,7 +102,7 @@ def plot_fig1_forest_delta_ap(output_dir: Path = DEFAULT_OUTPUT_DIR) -> None:
     ax.set_xlim(min(-0.048, comp["ci_low_2_5"].min() - 0.015), x_max + 0.115)
     ax.set_ylim(-0.65, 8.55)
     ax.set_xlabel("Paired Δ Average Precision (ΔAP) vs. Baseline  [Thick: Page-Clustered 95% CI | Thin: Post-Level 95% CI]")
-    ax.set_title("Paired ΔAP with 95% Bootstrap CIs Across Primary (L2) and Full-Text (L4) Comparisons", pad=10)
+    ax.set_title("Paired ΔAP (95% Bootstrap CIs): Primary (L2) vs. Full-Text (L4)", fontsize=11.0, pad=10)
     ax.grid(axis="x", linestyle=":", alpha=0.5, color="#BBBBBB")
 
     # Legend
@@ -214,16 +214,16 @@ def plot_fig3_ablation_and_robustness(output_dir: Path = DEFAULT_OUTPUT_DIR) -> 
     ax2.set_yticks(y2)
     ax2.set_yticklabels([x[2] for x in rob_order], fontsize=8.4)
     ax2.set_xlabel("L2 − L1b ΔAP [95% Page-Clustered CI]")
-    ax2.set_title("B. Robustness Across Thresholds, Cycles & Dominance")
+    ax2.set_title("B. Robustness: Thresholds, Cycles & Dominance", fontsize=10.8)
     ax2.grid(axis="x", linestyle=":", alpha=0.5)
 
     handles = [
         plt.Line2D([0], [0], color=TEAL, lw=2.2, marker="o", markersize=5.5, label="LogReg (LR)"),
         plt.Line2D([0], [0], color=ORANGE, lw=2.2, marker="o", markersize=5.5, label="Random Forest (5-seed)"),
     ]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=2, fontsize=8.8)
-    fig.suptitle("Ablation and Robustness of Predefined Hebrew Features (Lexicon v2)", fontsize=12, fontweight="bold", y=1.01)
-    fig.subplots_adjust(wspace=0.72)
+    fig.suptitle("Ablation and Robustness of Predefined Hebrew Features (Lexicon v2)", fontsize=12, fontweight="bold", y=0.96)
+    fig.subplots_adjust(top=0.84, bottom=0.21, wspace=0.72)
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.015), ncol=2, fontsize=8.8)
     _save_both(fig, "fig3_ablation_and_robustness")
 
 

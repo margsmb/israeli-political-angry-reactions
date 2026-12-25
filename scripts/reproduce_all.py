@@ -14,6 +14,7 @@ STEPS = [
     [sys.executable, "-m", "src.audit_lexicon_dev"],
     [sys.executable, "-m", "src.run_ex4_experiments"],
     [sys.executable, "-m", "src.run_robustness"],
+    [sys.executable, "-m", "src.run_exploratory_checks"],
     [sys.executable, "-m", "src.generate_figures"],
     [sys.executable, "-m", "src.build_coding_html"],
     [sys.executable, "-m", "src.verify_all_numbers"],
