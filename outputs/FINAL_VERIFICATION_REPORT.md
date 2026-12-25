@@ -51,3 +51,15 @@
 3. Upstream `ILElectionData` git commit hash unverified on local copy (SHA-256 recorded).
 4. Static archival counts lack uniform accrual windows; March 2020 exhibits a `72.74%` zero-comments scraping anomaly (comment fields unused).
 5. Final PDF visual inspection of Page 14 (Appendix C Hebrew) and regenerated Figs. 2 & 4 must be confirmed after uploading updated files to Overleaf and compiling with **XeLaTeX** (`xelatex` is not installed locally).
+
+---
+
+## 6. Final Pre-Submission Quality-Check Change Log (Frozen)
+- **Appendix C (`paper/main.tex`):** Simplified Table 10 caption (removed `"Hebrew and English Separated into Pure RTL/LTR Columns"`) and added compact **Table 11 (`tab:lexicon_v2_rules`)** listing all **40 lexical terms verbatim** from `config/lexicon_v2.json` with exact prefix masks, suffix/variant rules, and clean RTL/LTR column separation.
+- **Academic wording (`paper/main.tex`):**
+  - Abstract: `"unseen Hebrew forms dominate false negatives (66.0%)"` → `"unseen Hebrew forms account for 66.0% of the sampled false negatives"`.
+  - Sec. 4.1: `"Honest Side-by-Side Comparison"` → `"Side-by-Side Comparison"`.
+  - Sec. 4.4: `"strongly positive"` → `"positive, with confidence intervals excluding zero"`.
+  - Sec. 4.5: Explicitly attributed `52%`, `49%`, `66%`, and `70%` to the **sampled / rated sampled** error cases.
+- **Response-to-Feedback Memo (`paper/response_to_feedback_memo.tex`):** Synced shifted Appendix table references (`Tables 10–12`, `Table 13`, `Table 14`); pending Ex4 & Dec 28 peer-review sections preserved untouched.
+- **Untouched:** `paper/references.bib` (18 entries), hardware description (`31.36 GiB`), dataset, models, Lexicon v2, all numeric results, CIs, and `p`-values.

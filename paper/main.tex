@@ -74,7 +74,7 @@
 This retrospective, non-causal study asks whether predefined Hebrew lexical and structural features improve out-of-time prediction of unusually high, author-relative \textit{Angry}-reaction shares in Israeli political Facebook posts beyond metadata alone.
 Using $11{,}876$ deduplicated Hebrew posts ($8{,}313$ Dev, $3{,}563$ Test), we compare Logistic Regression and $5$-seed Random Forest across matched metadata, lexicon, and training-fitted TF-IDF feature sets, using paired page-clustered 95\% bootstrap confidence intervals and Holm-adjusted $p$-values.
 On the non-blind 30\% chronological test window, Lexicon v2 receives \textbf{partial support} (positive evidence in three of four primary comparisons, each with $p_{\text{Holm}}=0.004$), while combined text models (\textbf{L4}) reach Average Precision of $0.259$ (LR) and $0.263$ (RF 5-seed mean).
-Ablations and manual audits ($120$ Dev, $100$ Test errors) show that the strongest observed lexicon group (\textit{Anti-Elitism/Corruption}) has limited contextual precision ($42.5\%$), standalone \textit{Out-group/Rival} features lack clear positive lift, and unseen Hebrew forms dominate false negatives ($66.0\%$).
+Ablations and manual audits ($120$ Dev, $100$ Test errors) show that the strongest observed lexicon group (\textit{Anti-Elitism/Corruption}) has limited contextual precision ($42.5\%$), standalone \textit{Out-group/Rival} features lack clear positive lift, and unseen Hebrew forms account for $66.0\%$ of the sampled false negatives.
 These results show both the predictive value and the semantic limits of predefined Hebrew features within this historical corpus, without establishing causality or independent external generalization.
 \end{abstract}
 
@@ -358,7 +358,7 @@ L4 & RF 5-seed ($d=\text{None}$) & 0.263$\pm$0.005 & +0.145 [+0.086, +0.204] & +
 \label{fig:pr_curves}
 \end{figure}
 
-\textbf{Honest Side-by-Side Comparison: Ex3 Lexicon v1 vs.\ Ex4 Lexicon v2.}
+\textbf{Side-by-Side Comparison: Ex3 Lexicon v1 vs.\ Ex4 Lexicon v2.}
 Full numerical results appear in Table~\ref{tab:v1_vs_v2} (Appendix~\ref{app:tuning}).
 Replacing the frozen Ex3 v1 lexicon with literature-grounded v2 improves primary \textbf{L2} in both LR (AP $0.169 \rightarrow 0.174$; ROC-AUC $0.591 \rightarrow 0.623$; Macro-F1 $0.497 \rightarrow 0.567$) and RF (AP $0.185 \rightarrow 0.186$; ROC-AUC $0.630 \rightarrow 0.635$), and nudges RF \textbf{L4} slightly higher ($0.261 \rightarrow 0.263$).
 However, LR \textbf{L4} AP is \textbf{lower} under v2 than under v1 ($0.259$ vs.\ $0.274$, $\Delta\text{AP}$ vs.\ L1b $+0.139$ vs.\ $+0.154$), even though v2 achieves higher LR \textbf{L4} ROC-AUC ($0.741$ vs.\ $0.736$).
@@ -447,7 +447,7 @@ Table~\ref{tab:ex4_robustness} and Figure~\ref{fig:ablation} (Panel B) show that
 \begin{itemize}
     \item \textbf{Thresholds \& Volume Filters:} All page-clustered CIs stay strictly positive across $\mu + 0.5\sigma$ ($+0.057 / +0.050$), $\mu + 1.0\sigma$ ($+0.054 / +0.050$), and $\mu + 2.0\sigma$ ($+0.035 / +0.038$), as well as after dropping low-denominator posts ($\ge 20$: $+0.056 / +0.053$; $\ge 50$: $+0.057 / +0.053$; all $p_{\text{Holm}} \le 0.006$).
     \item \textbf{Alternative Splits \& Expanding History:} $60/40$ ($+0.044 / +0.047$), $80/20$ ($+0.053 / +0.045$), and point-in-time \texttt{shift(1)} expanding-history training labels ($N_{\text{train}}=8{,}024$: LR $+0.056$, RF $+0.046$; all $p_{\text{Holm}} \le 0.004$) all hold.
-    \item \textbf{Additional Chronological Check (Cycle 1$\rightarrow$2) \& Cycles 1+2$\rightarrow$3:} On Election Cycle~1$\rightarrow$2 ($N_{\text{test}}=2{,}683$, $14$ pages; not evaluated separately in Ex3, though Cycle~2 texts overlapped Dev 70\%), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are strongly positive ($p_{\text{Holm}}=0.004$).
+    \item \textbf{Additional Chronological Check (Cycle 1$\rightarrow$2) \& Cycles 1+2$\rightarrow$3:} On Election Cycle~1$\rightarrow$2 ($N_{\text{test}}=2{,}683$, $14$ pages; not evaluated separately in Ex3, though Cycle~2 texts overlapped Dev 70\%), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are positive, with confidence intervals excluding zero ($p_{\text{Holm}}=0.004$).
     \item \textbf{Netanyahu-Dominance \& Per-Page Breadth:} Removing \textit{Benjamin Netanyahu} ($15.59\%$ of $N_4$; re-split $N_{\text{train}}=7{,}017$, $N_{\text{test}}=3{,}008$, $22$ pages) leaves positive, significant gains (LR $+0.042$ $[+0.027, +0.060]$, $p_{\text{Holm}}=0.002$; RF $+0.036$ $[+0.014, +0.054]$, $p_{\text{Holm}}=0.004$), confirming that the lift is not a single-page artifact. Across the $23$ test pages (Fig.~\ref{fig:per_page}), \textbf{L2 outperforms L1b on 20/23 pages ($87.0\%$) in LR and 16/23 pages ($69.6\%$) in RF}.
 \end{itemize}
 
@@ -545,8 +545,8 @@ FN & Boundary / near-cutoff noise & 2 / 50 & 4.0\% & Positive or routine posts l
 \end{table}
 
 Two main patterns appear in these $100$ errors (labels reflect coded interpretations of observed reaction shares, not verified user intent).
-First, \textbf{FP errors ($52\%$ coded as supporter-rallying dilution; $49\%$ rated noise/shock)} are consistent with audience dynamics and baseline differences rather than broken regexes. Strong partisan attacks often draw heavy \textit{Like}/\textit{Love} volume, which lowers the \textit{Angry} share \citep[cf.][]{humprecht2024emotionalized}.
-Second, \textbf{FN errors ($66\%$ unseen lexical signal; $70\%$ judged fixable via features)} point to concrete \textbf{Hebrew NLP gaps}: Lexicon v2 missed inflected verb and adjective forms of covered roots, double clitic prefixes (\textit{and-the-}, \textit{that-the-}), spelling variants (double-\textit{yod}), English code-switching, and judicial or corruption terms absent from the compact list.
+First, \textbf{FP errors ($52\%$ of sampled FPs coded as supporter-rallying dilution; $49\%$ of rated sampled FPs classified as noise/shock)} are consistent with audience dynamics and baseline differences rather than broken regexes. Strong partisan attacks often draw heavy \textit{Like}/\textit{Love} volume, which lowers the \textit{Angry} share \citep[cf.][]{humprecht2024emotionalized}.
+Second, \textbf{FN errors ($66\%$ of sampled FNs coded as unseen lexical signal; $70\%$ of sampled FNs judged fixable via features)} point to concrete \textbf{Hebrew NLP gaps}: Lexicon v2 missed inflected verb and adjective forms of covered roots, double clitic prefixes (\textit{and-the-}, \textit{that-the-}), spelling variants (double-\textit{yod}), English code-switching, and judicial or corruption terms absent from the compact list.
 In numbers, \textbf{LR L4} recovered $12/33$ ($36.4\%$) of unseen-lexical FNs at $p \ge 0.5$ ($14/50 = 28.0\%$ of all sampled FNs, and gave higher probability than LR L2 on $15/33$ and $18/50$). This helps explain the AP jump from L2 ($0.174$) to L4 ($0.259$).
 Unvocalized Hebrew homographs also appeared in False Positives: while prefixed \textit{bimkomam}/\textit{limkomam} were blocked in Lexicon v2, unprefixed \textit{mekomam} (``their place''; $2$ FPs) and \textit{hamekomem} ($1$ FP) still matched, alongside in-group self-labeling (\textit{smol}).
 
@@ -680,11 +680,11 @@ Nov 2026 & ACL Anthology (Follow-up) & Targeted follow-up lookup for post-2018 a
 \section{Complete Literature-Grounded Hebrew Lexicon v2 and Dev-Only Coverage}
 \label{app:lexicon_v2}
 
-Table~\ref{tab:lexicon_v2} reproduces the complete specification from \texttt{config/lexicon\_v2.json}, and Table~\ref{tab:lexicon_dev_summary} reports match coverage audited strictly on the 70\% Dev partition ($N = 8{,}313$, \texttt{2018-11-01} to \texttt{2019-11-12 UTC}, zero test access).
+Tables~\ref{tab:lexicon_v2}--\ref{tab:lexicon_v2_rules} reproduce the complete specification and per-term prefix/suffix rules from \texttt{config/lexicon\_v2.json}, and Table~\ref{tab:lexicon_dev_summary} reports match coverage audited strictly on the 70\% Dev partition ($N = 8{,}313$, \texttt{2018-11-01} to \texttt{2019-11-12 UTC}, zero test access).
 
 \begin{table}[htbp]
 \centering
-\caption{Complete Literature-Grounded Hebrew Lexicon v2 Specification (Audited Strictly on Dev 70\%; Hebrew and English Separated into Pure RTL/LTR Columns; exact regexes in \texttt{config/lexicon\_v2.json})}
+\caption{Complete Literature-Grounded Hebrew Lexicon v2 Specification (Audited Strictly on Dev 70\%; exact configuration in \texttt{config/lexicon\_v2.json})}
 \label{tab:lexicon_v2}
 \fontsize{6.1pt}{7.2pt}\selectfont
 \setlength{\tabcolsep}{3.0pt}
@@ -700,6 +700,63 @@ Exclamation clusters (\texttt{excl\_clusters}) & Pool \& Nissim (2016); Bene (20
 Question clusters (\texttt{quest\_clusters}) & Pool \& Nissim (2016); Bene (2017) & --- & Regex: \texttt{\textbackslash ?\textbraceleft 2,\textbraceright} (2+ consecutive question marks) & None \\
 Mixed interrobang (\texttt{interrobang}) & Pool \& Nissim (2016); Bene (2017) & --- & Regex: \texttt{!\textbackslash ?\textbar\textbackslash ?!} (mixed \texttt{!?} or \texttt{?!}) & None \\
 Hebrew char flooding (\texttt{char\_flooding}) & Pool \& Nissim (2016); Bene (2017) & \texthebrew{א}--\texthebrew{ת} & 3+ identical consecutive Hebrew letters (backreference \texttt{\textbackslash 1\textbraceleft 2,\textbraceright}) & None \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Per-Term Prefix, Suffix, and Phrase-Matching Rules for All 40 Lexical Terms in Lexicon v2 (\texttt{config/lexicon\_v2.json}). Word boundaries block adjacent Hebrew letters on both sides; exclusions are listed in Table~\ref{tab:lexicon_v2}.}
+\label{tab:lexicon_v2_rules}
+\fontsize{5.8pt}{6.6pt}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedleft\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Category} & \multicolumn{1}{l}{\textbf{Hebrew Stem / Phrase}} & \textbf{English Gloss} & \textbf{Prefix Mask (opt.)} & \textbf{Suffix / Variant Rule} \\
+\midrule
+Out-group & \texthebrew{שמאל} & the left (partisan camp) & Optional: \texthebrew{והמלכב} & None \\
+Out-group & \texthebrew{שמאלני} & leftist (inflected) & Optional: \texthebrew{והמלכב} & \texthebrew{ם}, \texthebrew{ת}, \texthebrew{ות} (opt.) \\
+Out-group & \texthebrew{יריב} & rival/opponent (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ות}, \texthebrew{ינו}, \texthebrew{י}, \texthebrew{יו}, \texthebrew{ה} (opt.) \\
+Out-group & \texthebrew{מתחר} & competitor (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ה}, \texthebrew{ים}, \texthebrew{ות} (req.) \\
+Out-group & \texthebrew{גוש חוסם} & blocking bloc (phrase) & Exact phrase & None \\
+Out-group & \texthebrew{ממשלת מיעוט} & minority government (phrase) & Exact phrase & None \\
+Out-group & \texthebrew{אויב} & enemy (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ינו}, \texthebrew{י}, \texthebrew{יו}, \texthebrew{ת} (opt.) \\
+Out-group & \texthebrew{קיצוני} & extremist/extreme (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ם}, \texthebrew{ת}, \texthebrew{ות} (opt.) \\
+Out-group & \texthebrew{מסית} & inciter (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ה}, \texthebrew{ות} (opt.) \\
+Out-group & \texthebrew{הסתה} & incitement & Optional: \texthebrew{וכמלבשה} & None \\
+Out-group & \texthebrew{פילוג} & division/polarization & Optional: \texthebrew{וכמלבשה} & None \\
+Out-group & \texthebrew{מפלג} & divisive (excluding 'party' forms) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים} (opt.) \\
+Out-group & \texthebrew{מחרימ} & boycotter/boycotting (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ה}, \texthebrew{ות} (req.) \\
+Out-group & \texthebrew{תומכי טרור} & terror supporters (phrase) & Exact phrase & None \\
+Out-group & \texthebrew{גזענ} & racist/racism (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{י}, \texthebrew{ית}, \texthebrew{ים}, \texthebrew{יות}, \texthebrew{ות} (req.) \\
+\midrule
+Anti-Elitism & \texthebrew{מושחת} & corrupt (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ות}, \texthebrew{ת}, \texthebrew{ית} (opt.) \\
+Anti-Elitism & \texthebrew{שחיתות} & corruption & Optional: \texthebrew{וכמלבשה} & None (exact stem) \\
+Anti-Elitism & \texthebrew{שוחד} & bribery & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{עבריין} & criminal/offender (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ית}, \texthebrew{ות} (opt.) \\
+Anti-Elitism & \texthebrew{בושה} & shame (prefix-restricted) & Optional: \texthebrew{והמב} & None \\
+Anti-Elitism & \texthebrew{בגידה} & betrayal & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{חרפה} & disgrace & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{אסון} & disaster & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{סכנה} & danger (prefix-restricted) & Optional: \texthebrew{וכלבשה} & None \\
+Anti-Elitism & \texthebrew{אליט} & elite/elites (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ה}, \texthebrew{ות} (req.) \\
+Anti-Elitism & \texthebrew{ממסד} & establishment & Optional: \texthebrew{וכמלבשה} & \texthebrew{ית}, \texthebrew{יים} (opt.) \\
+Anti-Elitism & \texthebrew{מאפיה} & mafia (populist metaphor) & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{דיקטטור} & dictator/dictatorship (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ה}, \texthebrew{י}, \texthebrew{ית}, \texthebrew{ים} (req.) \\
+Anti-Elitism & \texthebrew{כנופיה} & gang/clique & Optional: \texthebrew{וכמלבשה} & None \\
+Anti-Elitism & \texthebrew{הון שלטון} & capital-power nexus (phrase) & Exact phrase & Space or hyphen between words \\
+\midrule
+Direct Anger & \texthebrew{זעם} & rage/fury & Optional: \texthebrew{וכמלבשה} & None \\
+Direct Anger & \texthebrew{זועם} & furious/enraged (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ת}, \texthebrew{ות} (opt.) \\
+Direct Anger & \texthebrew{כעס} & anger & Optional: \texthebrew{וכמלבשה} & None \\
+Direct Anger & \texthebrew{כועס} & angry (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ים}, \texthebrew{ת}, \texthebrew{ות} (opt.) \\
+Direct Anger & \texthebrew{מרתיח} & infuriating/boiling (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ה}, \texthebrew{ים}, \texthebrew{ות} (opt.) \\
+Direct Anger & \texthebrew{ביזיון} & disgrace/scandal & Optional: \texthebrew{וכמלבשה} & None \\
+Direct Anger & \texthebrew{מקומם} & outrageous (prefix-restricted) & Optional: \texthebrew{והש} & \texthebrew{ת}, \texthebrew{ים}, \texthebrew{ות} (opt.) \\
+Direct Anger & \texthebrew{שערוריה} & scandal (both spellings) & Optional: \texthebrew{וכמלבשה} & Spelling variant: \texthebrew{שערורייה} \\
+Direct Anger & \texthebrew{גועל} & disgust & Optional: \texthebrew{וכמלבשה} & None \\
+Direct Anger & \texthebrew{מזעזע} & shocking/appalling (inflected) & Optional: \texthebrew{וכמלבשה} & \texthebrew{ת}, \texthebrew{ים}, \texthebrew{ות} (opt.) \\
 \bottomrule
 \end{tabularx}
 \end{table}
