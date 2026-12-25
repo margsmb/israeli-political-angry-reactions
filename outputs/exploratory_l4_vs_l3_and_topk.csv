@@ -1,0 +1,23 @@
+analysis_type,model,comparison_or_level,budget_pct,k_reviewed,tp_caught,precision_at_k,recall_at_k,tp_per_100_reviewed,obs_delta_ap,ci_page_low,ci_page_high,p_one_sided_raw,note
+exploratory_L4_vs_L3,LR,L4_vs_L3,,,,,,,0.00717,-0.00767,0.02896,0.18282,exploratory_post_hoc; saved LR probs
+exploratory_L4_vs_L3,RF,L4_vs_L3,,,,,,,0.01972,0.00282,0.03575,0.00799,exploratory_post_hoc; saved 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,LR,L1a,10.0,356.0,62.0,0.1742,0.1708,17.4,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L1b,10.0,356.0,56.0,0.1573,0.1543,15.7,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L2,10.0,356.0,88.0,0.2472,0.2424,24.7,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L3,10.0,356.0,104.0,0.2921,0.2865,29.2,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L4,10.0,356.0,108.0,0.3034,0.2975,30.3,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,RF,L1a,10.0,356.0,41.0,0.1152,0.1129,11.5,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L1b,10.0,356.0,74.0,0.2079,0.2039,20.8,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L2,10.0,356.0,92.0,0.2584,0.2534,25.8,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L3,10.0,356.0,104.0,0.2921,0.2865,29.2,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L4,10.0,356.0,111.0,0.3118,0.3058,31.2,,,,,exploratory_post_hoc; top-10% (100/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,LR,L1a,20.0,713.0,105.0,0.1473,0.2893,14.7,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L1b,20.0,713.0,98.0,0.1374,0.27,13.7,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L2,20.0,713.0,146.0,0.2048,0.4022,20.5,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L3,20.0,713.0,170.0,0.2384,0.4683,23.8,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,LR,L4,20.0,713.0,174.0,0.244,0.4793,24.4,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); LR probs
+exploratory_shared_budget_top_k,RF,L1a,20.0,713.0,80.0,0.1122,0.2204,11.2,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L1b,20.0,713.0,113.0,0.1585,0.3113,15.8,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L2,20.0,713.0,144.0,0.202,0.3967,20.2,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L3,20.0,713.0,171.0,0.2398,0.4711,24.0,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); 5-seed ensemble RF probs
+exploratory_shared_budget_top_k,RF,L4,20.0,713.0,179.0,0.2511,0.4931,25.1,,,,,exploratory_post_hoc; top-20% (200/1000 reviewed); 5-seed ensemble RF probs

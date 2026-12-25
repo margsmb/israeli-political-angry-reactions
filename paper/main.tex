@@ -72,10 +72,10 @@
 
 \begin{abstract}
 This retrospective, non-causal study asks whether predefined, literature-grounded Hebrew lexical and structural features improve out-of-time prediction of author-relative \textit{Angry}-reaction surges in Israeli political Facebook posts beyond author and posting-time metadata alone.
-Using $N_4 = 11{,}876$ deduplicated Hebrew posts from \texttt{ILElectionData} ($25$ Dev pages, $N = 8{,}313$, $9.03\%$ positive; $23$ Test pages, $N = 3{,}563$, $10.19\%$ positive), we evaluate a matched L0--L4 ladder (Logistic Regression and $5$-seed Random Forest) against frozen $\mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$ thresholds with inner $56/14$ tuning and Holm-corrected page-clustered bootstrap CIs.
-On the non-blind 30\% Ex3 window, Lexicon v2 (\textbf{L2}) receives \textbf{partial support}: three of four page-clustered CIs exclude zero (LR vs.\ L1b $\Delta\text{AP}=+0.054$; RF vs.\ L1a $+0.068$ and vs.\ L1b $+0.050$, all $p_{\text{Holm}}=0.004$), LR vs.\ L1a crosses zero ($+0.037$, $p_{\text{Holm}}=0.054$), full-text \textbf{L4} leads (LR AP $=0.259$, RF AP $=0.263$), and blind Cycle~1$\rightarrow$2 LR L2 gains $+0.040$ ($p_{\text{Holm}}=0.016$).
+Using $N_4 = 11{,}876$ deduplicated Hebrew posts from \texttt{ILElectionData} ($25$ Dev pages, $N = 8{,}313$, $9.03\%$ positive; $23$ Test pages, $N = 3{,}563$, $10.19\%$ positive), we evaluate a matched L0--L4 ladder (Logistic Regression and $5$-seed Random Forest) against frozen $\mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$ thresholds with inner $56/14$ tuning, paired page-clustered 95\% bootstrap CIs, and Holm-adjusted $p$-values.
+On the non-blind 30\% Ex3 window, Lexicon v2 (\textbf{L2}) receives \textbf{partial support}: three of four page-clustered CIs exclude zero (LR vs.\ L1b $\Delta\text{AP}=+0.054$; RF vs.\ L1a $+0.068$ and vs.\ L1b $+0.050$, all $p_{\text{Holm}}=0.004$), LR vs.\ L1a crosses zero ($+0.037$, $p_{\text{Holm}}=0.054$), full-text \textbf{L4} leads (LR AP $=0.259$, RF AP $=0.263$), and an additional chronological Cycle~1$\rightarrow$2 check (non-independent of Dev lexicon auditing) gives LR L2 $+0.040$ ($p_{\text{Holm}}=0.016$).
 Ablations identify \textit{Anti-Elitism/Corruption} as the main contributor while standalone \textit{Out-group/Rival} shows null lift, matching a 120-post Dev audit ($86.7\%$ surface and $65.5\%$ contextual precision; $42.5\%$ for \textit{Anti-Elitism/Corruption}) and a 100-post test error audit dominated by supporter-rallying dilution ($52.0\%$ FP) and unseen Hebrew forms ($66.0\%$ FN).
-Overall, pre-publication Hebrew text features improve ranking of within-author \textit{Angry} surges under strictly predictive evaluation, though unmodeled media, target ambiguity, partisan camp inversion, and campaign shocks cap absolute AP near $0.26$.
+Overall, pre-publication Hebrew text features improve ranking of within-author \textit{Angry} surges under strictly predictive evaluation, though unmodeled media, target ambiguity, partisan camp inversion, and campaign shocks constrain observed AP near $0.26$ in this feature set.
 \end{abstract}
 
 \section{Introduction}
@@ -89,13 +89,11 @@ Existing scholarship investigates Facebook \textit{Angry} reactions through two 
 Because explanatory associations in historical data do not guarantee out-of-time predictive generalization---and because account-level baselines account for a substantial share of variance in \textit{Angry} counts \citep{jost2020populism, tonnesen2025between}---evaluating whether pre-publication text adds predictive lift requires an explicit chronological predictive design.
 
 Drawing on the Israeli multi-election Facebook corpus introduced by \citet{schler2020profiling}, this final seminar report extends our Ex3 methodology pilot into a reproducible experimental evaluation.
-Our five concrete contributions are:
+Our three primary scientific contributions are:
 \begin{itemize}
-    \item A fully transparent, literature-grounded Hebrew Lexicon v2 (four categories aligned 1:1 with Section~2.2, \textit{urgency} removed from the primary specification, audited strictly on the 70\% Dev partition), published in machine-readable JSON and Appendix~\ref{app:lexicon_v2}.
-    \item A matched L0--L4 chronological evaluation across Logistic Regression and $5$-seed Random Forest with identical inner $56/14$ forward validation tuning budgets, Holm-corrected post- and page-clustered bootstrap tests, and side-by-side disclosure of Ex3 v1 vs.\ Ex4 v2 on the non-blind 30\% test window.
-    \item Comprehensive claim-tied robustness checks, including category ablations, alternative $\sigma$ thresholds, minimum-reaction filters, expanding-history labels, Netanyahu-excluded dominance testing, and an untouched \textbf{blind} Election Cycle~1$\rightarrow$2 forward split.
-    \item Human construct-validity verification on $120$ stratified Dev posts and a stratified $100$-post ($50$ FP + $50$ FN) mechanism-based test error taxonomy reporting strictly paraphrased examples.
-    \item Full computational traceability via versioned Python scripts, pinned dependencies, exported CSV/JSON/figure artifacts, and a master verification script asserting zero temporal or duplicate leakage.
+    \item A transparent, literature-grounded Hebrew Lexicon v2 (four categories aligned 1:1 with Section~2.2, \textit{urgency} removed from the primary specification, surface- and context-audited strictly on the 70\% Dev partition across $120$ posts), published in JSON and Appendix~\ref{app:lexicon_v2}.
+    \item A matched L0--L4 chronological evaluation across Logistic Regression and $5$-seed Random Forest with paired page-clustered 95\% bootstrap CIs, Holm-adjusted $p$-values, transparent Ex3 v1 vs.\ Ex4 v2 disclosure, and claim-tied robustness checks including an additional chronological Cycle~1$\rightarrow$2 check.
+    \item A stratified $100$-post ($50$ FP + $50$ FN) paraphrased error taxonomy diagnosing Hebrew morphological limits, homographs, and audience-dynamics confounds, packaged in a fully reproducible repository with automated verification checks.
 \end{itemize}
 
 \section{Related Work}
@@ -144,13 +142,34 @@ Among the studies reviewed here, out-of-time prediction of author-relative Hebre
 
 This study uses a \textbf{retrospective, out-of-time predictive design} (strictly non-causal; we make no claims that text features cause audience anger).
 We evaluate the literature-grounded Hebrew Lexicon v2 (\textbf{L2}) against two non-lexical comparators: \textbf{L1a} (page identity and posting time, the direct RQ baseline) and \textbf{L1b} (L1a plus post word count, controlling for length alone).
-Training-fitted Hebrew TF-IDF $n$-grams (\textbf{L3}, \textbf{L4}) serve as a secondary computational benchmark \citep{pool2016distant, basile2018facebook, benedetto2023transformer}.
-Prior to running Ex4, we fixed a formal decision rule on the four primary \textbf{L2} comparisons (\texttt{L2 vs.\ L1a} and \texttt{L2 vs.\ L1b} in both LR and RF) using page-clustered 95\% bootstrap CIs and Holm-adjusted one-sided $p$-values ($\alpha = 0.05$):
+Training-fitted Hebrew TF-IDF $n$-grams (\textbf{L3}, \textbf{L4}) serve as a secondary computational benchmark \citep{pool2016distant, basile2018facebook, benedetto2023transformer}; strong TF-IDF performance does not independently establish the validity of predefined Lexicon v2.
+Table~\ref{tab:ladder} summarizes the exact feature composition verified against \texttt{src/modeling.py}.
+Prior to executing Ex4 on Lexicon v2 (following the Ex3 pilot, rather than preregistered prior to Ex3), we fixed a formal decision rule on the four primary \textbf{L2} comparisons (\texttt{L2 vs.\ L1a} and \texttt{L2 vs.\ L1b} in both LR and RF) using paired page-clustered 95\% bootstrap CIs and Holm-adjusted one-sided $p$-values ($\alpha = 0.05$):
 \begin{itemize}
     \item \textbf{FULL\_SUPPORT:} 4/4 page-clustered CIs strictly above zero with $p_{\text{Holm}} < 0.05$.
     \item \textbf{PARTIAL\_SUPPORT:} 2/4 or 3/4 page-clustered CIs strictly above zero with $p_{\text{Holm}} < 0.05$.
     \item \textbf{NO\_SUPPORT:} 0/4 or 1/4 page-clustered CIs strictly above zero with $p_{\text{Holm}} < 0.05$.
 \end{itemize}
+
+\begin{table}[htb!]
+\centering
+\caption{Exact Baseline Ladder Verified Against \texttt{src/modeling.py} (Held Identical Across LR and 5-Seed RF).}
+\label{tab:ladder}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{0.46\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Level} & \textbf{Features (Pre-Publication Only)} & \textbf{Scientific Purpose} \\
+\midrule
+L0 & Training class prior (\texttt{DummyClassifier}) & Trivial prevalence baseline \\
+L1a & One-hot \texttt{PageName} + standardized UTC hour \& day-of-week & Direct RQ metadata baseline \\
+L1b & L1a + URL-stripped post word count & Length-controlled baseline \\
+L2 & L1b + 7 predefined Lexicon v2 counts (4 categories) & \textbf{Primary RQ evaluation model} \\
+L3 & L1b + training-fitted Hebrew TF-IDF (1--3g, max 2,500) & Secondary data-driven benchmark \\
+L4 & L1b + Lexicon v2 + Hebrew TF-IDF (1--3g, max 2,500) & Combined text benchmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Corpus Provenance, Sequential Filtering, Monthly Audit, and Page Inventory}
 
@@ -166,7 +185,7 @@ Sequential filtering (\texttt{outputs/funnel\_audit\_log.csv}) yields:
 
 \textbf{Monthly Data-Quality Audit (March 2020 Anomaly).}
 Auditing all 17 calendar months (\texttt{outputs/monthly\_data\_audit.csv}) confirmed a sharp archival anomaly in \textbf{March 2020}: $771 / 1{,}060$ raw posts ($72.74\%$) record zero comments (vs.\ $0.00\%$--$0.37\%$ in all prior 16 months), alongside $215$ \texttt{'No Text'} rows and $1$ invisible RLM-only row.
-Because our study never uses comment counts or comment text---relying solely on pre-publication text and post-level Reaction totals while removing zero-reaction posts---this comment-scraping gap does not contaminate our outcome, though it underscores static archival fragility.
+Because our study never uses comment counts or comment text, no modeled predictor or label field is directly missing; however, this March 2020 scraping anomaly leaves residual uncertainty regarding archival completeness or reaction-accrual timing in that month.
 
 \textbf{Page Inventory (26 Raw $\rightarrow$ 25 Dev-Eligible $\rightarrow$ 23 Test-Active).}
 Full per-page accounting is logged in \texttt{outputs/page\_eligibility\_audit.csv}.
@@ -187,8 +206,8 @@ Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabba
 \node[box] (raw) {\textbf{1. Provenance}\\$N_0=13{,}570$ (\texttt{Post\_ID})\\26 pages, Nov 18--Mar 20\\Mar 20 comment audit};
 \node[box, right=of raw] (clean) {\textbf{2. Sequential Filter}\\Drop \texttt{No Text}, non-Heb,\\0-react \& 214 text dups\\$\rightarrow N_4=11{,}876$};
 \node[box, right=of clean] (lex) {\textbf{3. Dev-Only Lexicon v2}\\4 lit-grounded cats\\(no urgency); 120-post\\human Dev audit};
-\node[box, right=of lex] (split) {\textbf{4. Splits \& Tuning}\\70/30 + Blind C1$\rightarrow$C2\\Inner 56/14 matched\\grid per tier (L1a--L4)};
-\node[box, right=of split] (eval) {\textbf{5. Matched Models}\\L0--L4 LR \& 5-seed RF\\Frozen $\mu_{\text{tr}}+1\sigma_{\text{tr}}$\\1,000-draw Holm CIs};
+\node[box, right=of lex] (split) {\textbf{4. Splits \& Tuning}\\70/30 + Chrono C1$\rightarrow$C2\\Inner 56/14 matched\\grid per tier (L1a--L4)};
+\node[box, right=of split] (eval) {\textbf{5. Matched Models}\\L0--L4 LR \& 5-seed RF\\Frozen $\mu_{\text{tr}}+1\sigma_{\text{tr}}$\\95\% CIs + Holm $p$};
 \node[box, right=of eval] (audit) {\textbf{6. Robustness \& QA}\\Ablations, $\sigma$, no-Bibi,\\50 FP + 50 FN audit,\\verify\_all\_numbers.py};
 \draw[arr] (raw) -- (clean);
 \draw[arr] (clean) -- (lex);
@@ -198,7 +217,7 @@ Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabba
 \end{tikzpicture}%
 }
 \vspace{-0.4em}
-\caption{End-to-end leak-free Ex4 experimental pipeline linking provenance, Dev-only lexicon auditing, matched tuning, Holm-corrected uncertainty estimation, and human verification.}
+\caption{End-to-end leak-free Ex4 experimental pipeline linking provenance, Dev-only lexicon auditing, matched tuning, paired page-clustered bootstrap inference (with Holm-adjusted $p$-values), and human verification.}
 \label{fig:pipeline}
 \vspace{-0.3em}
 \end{figure}
@@ -206,9 +225,9 @@ Two Dev-eligible pages had zero posts in the 30\% Test window (\textit{Avi Gabba
 \subsection{Outcome Definition and Literature-Grounded Lexicon v2}
 
 \textbf{Outcome ($Y_{i,p}$).}
-Summing all seven Facebook reaction counters gives $\text{AngryRatio}_i = \text{Likes.Angry}_i / \sum_r \text{Likes.}r_i$ \citep{muraoka2021love}.
-Post $i$ on page $p$ is labeled positive ($Y_{i,p}=1$) iff $\text{AngryRatio}_{i,p} > \mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$ ($n_{p,\text{train}} \ge 10$, $\sigma_{p,\text{train}} > 0$), freezing thresholds before validation and test evaluation.
-All post-publication fields (comments, shares, reaction counts, comment text) are strictly excluded from model inputs \citep{krebs2018social, benedetto2023transformer}.
+Summing all seven Facebook reaction counters gives $\text{AngryRatio}_i = \text{Likes.Angry}_i / \sum_r \text{Likes.}r_i$, adopting the reaction-share normalization of \citet{muraoka2021love}.
+As an original operational threshold inspired by high account-level heterogeneity \citep[$\text{ICC}=0.66$;][]{jost2020populism}, post $i$ on page $p$ is labeled positive ($Y_{i,p}=1$) iff $\text{AngryRatio}_{i,p} > \mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$ ($n_{p,\text{train}} \ge 10$, $\sigma_{p,\text{train}} > 0$), freezing thresholds before validation and test evaluation.
+All post-publication fields (comments, shares, reaction counts, comment text) are strictly excluded from model inputs \citep{krebs2018social, benedetto2023transformer}; because labels rely on static archival counts, we make no claim of real-time deployment validity.
 
 \textbf{Pre-Publication Predictors.}
 \begin{itemize}
@@ -229,7 +248,8 @@ Note that classic excluded collisions had near-zero unfiltered hits on Dev (\tex
 
 On the primary chronological $70/30$ split, Dev covers \textbf{1 Nov 2018 -- 12 Nov 2019} ($N = 8{,}313$, $751$ positives, $9.03\%$, $25$ pages) and Test covers \textbf{12 Nov 2019 -- 31 Mar 2020} ($N = 3{,}563$, $363$ positives, $10.19\%$, $23$ pages).
 \textbf{Non-blind disclosure:} Because the 30\% test window was already inspected during the Ex3 pilot error analysis, all updated Lexicon v2 results on that window are explicitly reported as a \textbf{non-blind re-evaluation}.
-To provide a genuinely untouched chronological check, we additionally execute a \textbf{blind rolling-origin split} across Israeli election cycles (\texttt{cycle\_1}: 1 Nov 2018 -- 9 Apr 2019, $N = 3{,}409$, $16$ pages $\rightarrow$ \texttt{cycle\_2}: 10 Apr -- 17 Sep 2019, $N = 4{,}021$, $25$ pages; $N_{\text{train}}=3{,}403$, $N_{\text{test}}=2{,}683$ eligible overlapping posts across $14$ pages) that was never touched during Ex3 error analysis, plus Cycles 1+2$\rightarrow$3 ($N_{\text{train}}=7{,}421$, $N_{\text{test}}=4{,}376$, $22$ pages).
+Although Election Cycle~2 (10 Apr -- 17 Sep 2019, $N = 4{,}021$, $25$ pages) was not previously evaluated as a separate test window in Ex3, its texts were included in the broader 70\% development period used for Lexicon v2 refinement and Dev semantic auditing.
+We therefore evaluate Election Cycle~1$\rightarrow$2 (\texttt{cycle\_1}: 1 Nov 2018 -- 9 Apr 2019, $N = 3{,}409$, $16$ pages; $N_{\text{train}}=3{,}403$, $N_{\text{test}}=2{,}683$ eligible overlapping posts across $14$ pages) as an \textbf{additional chronological robustness check} rather than a fully independent blind evaluation, alongside Cycles~1+2$\rightarrow$3 ($N_{\text{train}}=7{,}421$, $N_{\text{test}}=4{,}376$, $22$ pages).
 
 \textbf{Matched Per-Level Hyperparameter Tuning.}
 Inside the 70\% Dev partition, we use an inner forward $80/20$ split ($N = 6{,}647$ eligible sub-train / $N = 1{,}641$ validation, $8.17\%$ positive; $25$ posts of \textit{Merav Michaeli} excluded inside inner split due to $n_{\text{sub-tr}} < 10$).
@@ -240,7 +260,8 @@ LR $C \in \{0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0\}$ and RF \texttt{max\_depth} $\
 \textbf{Uncertainty Quantification and Multiple Testing.}
 Because the positive class is $\sim 10\%$, \textbf{Average Precision (AP)} (\texttt{sklearn.metrics.average\_precision\_score}) is the primary metric alongside ROC-AUC, Macro-F1, Precision, and Recall.
 For paired $\Delta\text{AP}$, we run $1{,}000$-replicate \textbf{paired post-level} and \textbf{page-clustered bootstrap} resampling (resampling entire pages with replacement; for RF, averaging per-seed AP scores inside each replicate rather than pooling probabilities).
-We report empirical one- and two-sided bootstrap $p$-values with exact step-down \textbf{Holm--Bonferroni correction} within each comparison family (\texttt{primary\_L2}, \texttt{secondary\_L4}, and each robustness group).
+We report empirical one- and two-sided bootstrap $p$-values with exact step-down \textbf{Holm--Bonferroni adjustment} applied to $p$-values only (not to confidence intervals) within each comparison family (\texttt{primary\_L2}, \texttt{secondary\_L4}, and each robustness group).
+Note that $23$ page clusters limit cluster-bootstrap asymptotic precision and cannot remove cross-page dependence arising from simultaneous national campaign events.
 
 \subsection{Deviations from the Ex3 Methodology Pilot}
 
@@ -259,7 +280,7 @@ Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missi
 Prefix-collision exclusions & Classic exclusions only (\textit{miskena}, \textit{levusha}, \textit{kvusha}) & Added \textit{miflaget/miflagot} and \textit{bimkomam/limkomam} exclusions; Dev-only script lock & Caught strictly on Dev audit prior to freezing v2 \\
 Hyperparameter tuning & Shared $C=2.0$, $d=16$ across all ladder levels & Independent matched grid per level (\texttt{LR C} 7 values; \texttt{RF depth} 5 values) & Equal tuning budget per tier (L04 / class note) \\
 Multiple-testing correction & Bootstrap 95\% CIs without Holm adjustment & Empirical bootstrap $p$-values + step-down Holm--Bonferroni correction & Control family-wise error across comparisons \\
-Temporal validation & Single 70/30 split + 60/40, 80/20 checks & Adds \textbf{blind} Cycle 1$\rightarrow$2, Cycles 1+2$\rightarrow$3, Netanyahu-excluded, $\ge 20/\ge 50$ reactions & Evaluate on untouched window and check corpus dominance \\
+Temporal validation & Single 70/30 split + 60/40, 80/20 checks & Adds Cycle 1$\rightarrow$2 (chrono check), Cycles 1+2$\rightarrow$3, Netanyahu-excluded, $\ge 20/\ge 50$ reactions & Check temporal consistency (non-independent of Dev) and page dominance \\
 Human audits & 30-post test error review ($15$ FP + $15$ FN); no semantic audit & 120-post Dev semantic audit + stratified 100-post ($50$ FP + $50$ FN) test taxonomy & Construct validity and L06 error-analysis standard \\
 \bottomrule
 \end{tabularx}
@@ -281,12 +302,13 @@ Under our pre-declared decision rule, the primary hypothesis receives \textbf{\t
 Specifically, \textbf{L2} improves over the length-controlled baseline \textbf{L1b} in both LR ($\Delta\text{AP} = +0.054$, page CI $[+0.032, +0.078]$, $p_{\text{Holm}}=0.004$) and RF ($+0.050$, page CI $[+0.024, +0.067]$, $p_{\text{Holm}}=0.004$), and improves over the direct metadata baseline \textbf{L1a} in RF ($+0.068$, page CI $[+0.031, +0.111]$, $p_{\text{Holm}}=0.004$).
 In LR, \textbf{L2 vs.\ L1a} is positive at the post level ($+0.037$, post CI $[+0.010, +0.064]$, $p_{\text{Holm}}=0.005$) but marginally crosses zero under page-clustered resampling ($[-0.012, +0.077]$, $p_{\text{Holm}}=0.054$), confirming the importance of accounting for cross-author heterogeneity.
 Full-text models (\textbf{L4}) outperform both non-lexical baselines across all eight post- and page-clustered comparisons (LR AP $= 0.259$, ROC-AUC $= 0.741$; RF AP $= 0.263 \pm 0.005$, ROC-AUC $= 0.742$; all $p_{\text{Holm}} = 0.004$).
+As an \textbf{exploratory} post-hoc check on saved probabilities (\texttt{outputs/exploratory\_l4\_vs\_l3\_and\_topk.csv}), adding Lexicon v2 on top of TF-IDF (\textbf{L4 vs.\ L3}) is inconclusive in LR ($\Delta\text{AP}=+0.007$, 95\% page CI $[-0.008, +0.029]$, $p_{\text{one}}=0.183$) and yields a modest positive lift in 5-seed ensemble RF ($\Delta\text{AP}=+0.020$, $[+0.003, +0.036]$, $p_{\text{one}}=0.008$).
 Per-seed RF logs (\texttt{outputs/rf\_per\_seed\_log\_v2.csv}) show zero overlap across all five ladder tiers (L1a: $0.1174$--$0.1185$; L1b: $0.1347$--$0.1385$; L2: $0.1848$--$0.1882$; L3: $0.2374$--$0.2462$; L4: $0.2582$--$0.2697$).
 Figures~\ref{fig:forest} and~\ref{fig:pr_curves} visualize the paired page-clustered effect sizes and precision--recall tradeoffs.
 
 \begin{table}[htb!]
 \centering
-\caption{Predefined Hebrew Lexicon v2 Out-of-Time Results on Held-Out 30\% Window ($N=3{,}563$, 23 active pages, prevalence $10.19\%$): $\Delta$AP Reported Directly with 95\% Page-Clustered Bootstrap CIs. \textit{Note: Non-blind re-evaluation of the Ex3 pilot test window.} Source: \texttt{outputs/ex4\_baseline\_ladder\_v2.csv}, \texttt{bootstrap\_ci\_and\_tests\_v2.csv}.}
+\caption{Predefined Hebrew Lexicon v2 Out-of-Time Results on Held-Out 30\% Window ($N=3{,}563$, 23 active pages, prevalence $10.19\%$): $\Delta$AP Reported Directly with 95\% Page-Clustered Bootstrap CIs. RF metrics are \textbf{5-seed means} (seeds 42--46). \textit{Note: Non-blind re-evaluation of the Ex3 pilot test window.} Source: \texttt{outputs/ex4\_baseline\_ladder\_v2.csv}, \texttt{bootstrap\_ci\_and\_tests\_v2.csv}.}
 \label{tab:ex4_main_results}
 \setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
@@ -368,24 +390,25 @@ v2 primary tuned & RF L4 & $\text{max\_depth}=\text{None}$ & 0.263 & 0.742 & +0.
 
 \subsection{Practical Effect Size: What Do These Numbers Mean for an Analyst?}
 
-To translate AP gains into operational workload (\texttt{outputs/confusion\_and\_practical\_impact.csv}; default $p=0.5$ threshold, $363$ positives among $3{,}563$ test posts), consider a researcher monitoring $1{,}000$ incoming political posts:
+To translate AP gains into operational workload (\texttt{outputs/confusion\_and\_practical\_impact.csv}; default $p=0.5$ threshold, $363$ positives among $3{,}563$ test posts; RF rows evaluate the \textbf{5-seed probability-averaged ensemble}, explaining the slight difference from Table~\ref{tab:ex4_main_results}'s per-seed means of $31.6\% / 28.4\%$ for RF L4), consider a researcher monitoring $1{,}000$ incoming political posts:
 \begin{itemize}
     \item Using \textbf{LR L1b} (metadata + length alone), the model flags \textbf{$423$ posts} ($42.3\%$) to catch $47$ true surges ($46.3\%$ recall, $11.1\%$ precision --- nearly indistinguishable from the $10.2\%$ base rate, generating \textbf{$7.98$ false alarms per true positive}; $\text{TN}=1{,}860, \text{FP}=1{,}340, \text{FN}=195, \text{TP}=168$).
     \item Adding Lexicon v2 (\textbf{LR L2}) \textbf{cuts alert volume in half} to \textbf{$213$ posts} ($21.3\%$) and \textbf{halves false alarms per TP to $4.01$} ($20.0\%$ precision, $1.96\times$ lift over prior, $41.6\%$ recall; $\text{TN}=2{,}594, \text{FP}=606, \text{FN}=212, \text{TP}=151$).
-    \item Moving to full text, \textbf{LR L4} catches $49$ surges per $1{,}000$ posts at $24.1\%$ precision ($2.37\times$ lift, $3.15$ false alarms/TP; $\text{TN}=2{,}646, \text{FP}=554, \text{FN}=187, \text{TP}=176$), while the more conservative \textbf{RF L4} flags only $91$ posts per $1{,}000$ ($9.1\%$) at \textbf{$32.7\%$ precision} ($3.21\times$ lift, \textbf{$2.06$ false alarms/TP}, $29.2\%$ recall; $\text{TN}=2{,}982, \text{FP}=218, \text{FN}=257, \text{TP}=106$).
+    \item Moving to full text, \textbf{LR L4} catches $49$ surges per $1{,}000$ posts at $24.1\%$ precision ($2.37\times$ lift, $3.15$ false alarms/TP; $\text{TN}=2{,}646, \text{FP}=554, \text{FN}=187, \text{TP}=176$), while the more conservative \textbf{RF L4 ensemble} flags only $91$ posts per $1{,}000$ ($9.1\%$) at \textbf{$32.7\%$ precision} ($3.21\times$ lift, \textbf{$2.06$ false alarms/TP}, $29.2\%$ recall; $\text{TN}=2{,}982, \text{FP}=218, \text{FN}=257, \text{TP}=106$).
 \end{itemize}
+Because fixed $p=0.5$ cutoffs can be sensitive to model calibration differences, an \textbf{exploratory} shared-budget Top-10\% ranking check ($100$ reviewed per $1{,}000$ posts; \texttt{outputs/exploratory\_l4\_vs\_l3\_and\_topk.csv}) shows the same ordering: true surges caught per $100$ reviewed posts rise from $15.7$ (L1b) $\rightarrow 24.7$ (L2) $\rightarrow 30.3$ (L4) in LR, and from $20.8$ (L1b) $\rightarrow 25.8$ (L2) $\rightarrow 31.2$ (L4) in RF (Top-20\% recall reaches $47.9\%$ LR / $49.3\%$ RF L4).
 Thus, even at modest absolute AP ($\sim 0.17$--$0.26$), pre-publication text features substantially triage manual monitoring effort---though roughly two to four false alarms remain for every true \textit{Angry} surge flagged, making these models suitable for prioritization rather than automated classification.
 
 \subsection{Feature-Category Ablation and Dev-Only Semantic Construct Audit}
 
 Table~\ref{tab:ex4_category_ablation} (and Fig.~\ref{fig:ablation}, Panel A) decomposes \textbf{L2} by adding each category alone to \textbf{L1b} and dropping each category from full \textbf{L2}.
-Contrary to expectations from US English literature \citep{rathje2021outgroup}, \textbf{\textit{Anti-Elitism/Corruption}}---not \textit{Out-group/Rival}---is the strongest single contributor: adding it alone lifts RF AP by $+0.029$ $[+0.004, +0.050]$ ($p_{\text{Holm}}=0.032$) and LR by $+0.022$ $[-0.001, +0.046]$ ($p_{\text{Holm}}=0.032$), while dropping it reduces RF AP by $-0.026$ $[-0.046, -0.002]$.
+Contrary to expectations from US English literature \citep{rathje2021outgroup}, the feature group labeled \textbf{\textit{Anti-Elitism/Corruption}}---not \textit{Out-group/Rival}---provides the strongest predictive contribution among the evaluated lexicon categories, despite limited contextual alignment ($42.5\%$) with its intended semantic construct: adding it alone lifts RF AP by $+0.029$ $[+0.004, +0.050]$ ($p_{\text{Holm}}=0.032$) and LR by $+0.022$ $[-0.001, +0.046]$ ($p_{\text{Holm}}=0.032$), while dropping it reduces RF AP by $-0.026$ $[-0.046, -0.002]$.
 \textit{Direct Anger} contributes modestly in combination (leave-one-out: LR $-0.011$ $[-0.023, -0.003]$, RF $-0.011$ $[-0.023, -0.001]$), and \textit{Expressive Punctuation/Flooding} yields a small positive add-one-in lift in LR ($+0.010$ $[+0.000, +0.027]$, $p_{\text{Holm}}=0.040$).
 In contrast, \textbf{\textit{Out-group/Rival} references alone yield null lift} (LR $+0.013$ $[-0.009, +0.034]$, $p_{\text{Holm}}=0.208$; RF $+0.000$ $[-0.021, +0.007]$, $p_{\text{Holm}}=0.599$), and dropping it leaves RF AP virtually unchanged ($+0.002$ $[-0.006, +0.011]$).
 
 \begin{table}[htb!]
 \centering
-\caption{Feature-Category Ablation for Literature-Grounded Lexicon v2 ($N=3{,}563$, 23 pages): Add-One-In ($\Delta$AP vs.\ L1b) and Leave-One-Out ($\Delta$AP vs.\ full L2) with 95\% Page-Clustered CIs and Holm-Adjusted One-Sided $p$-Values. Note: one-sided $p_{\text{Holm}}$ tests $\Delta\text{AP} > 0$, so negative leave-one-out drops correspond to $p_{\text{Holm}} \approx 1.000$ (their magnitude and CI indicate harm when removed). Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
+\caption{Feature-Category Ablation for Literature-Grounded Lexicon v2 ($N=3{,}563$, 23 pages): Add-One-In ($\Delta$AP vs.\ L1b) and Leave-One-Out ($\Delta$AP vs.\ full L2) with 95\% Page-Clustered CIs and Holm-Adjusted One-Sided $p$-Values. Note: one-sided $p_{\text{Holm}}$ tests $\Delta\text{AP} > 0$ only and does not test statistical significance of negative leave-one-out drops (interpreted via their 95\% CIs). Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
 \label{tab:ex4_category_ablation}
 \scriptsize
 \renewcommand{\arraystretch}{0.92}
@@ -441,19 +464,19 @@ Because only a single coder annotated the Dev sample, inter-annotator Cohen's $\
 \end{tabular}
 \end{table}
 
-\subsection{Robustness, Blind Temporal Generalization, and Dominance Checks}
+\subsection{Robustness, Additional Chronological Checks, and Dominance Tests}
 
 Table~\ref{tab:ex4_robustness} and Figure~\ref{fig:ablation} (Panel B) show that \textbf{L2 vs.\ L1b} gains persist across target definitions, noise filters, split ratios, expanding-history labels, and author-dominance checks:
 \begin{itemize}
     \item \textbf{Thresholds \& Volume Filters:} All page-clustered CIs stay strictly positive across $\mu + 0.5\sigma$ ($+0.057 / +0.050$), $\mu + 1.0\sigma$ ($+0.054 / +0.050$), and $\mu + 2.0\sigma$ ($+0.035 / +0.038$), as well as after dropping low-denominator posts ($\ge 20$: $+0.056 / +0.053$; $\ge 50$: $+0.057 / +0.053$; all $p_{\text{Holm}} \le 0.006$).
     \item \textbf{Alternative Splits \& Expanding History:} $60/40$ ($+0.044 / +0.047$), $80/20$ ($+0.053 / +0.045$), and point-in-time \texttt{shift(1)} expanding-history training labels ($N_{\text{train}}=8{,}024$: LR $+0.056$, RF $+0.046$; all $p_{\text{Holm}} \le 0.004$) all hold.
-    \item \textbf{Untouched Blind Cycle 1$\rightarrow$2 \& Cycles 1+2$\rightarrow$3:} On the fresh \textbf{blind} Election Cycle~1$\rightarrow$2 window ($N_{\text{test}}=2{,}683$, $14$ pages), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are strongly positive ($p_{\text{Holm}}=0.004$).
+    \item \textbf{Additional Chronological Check (Cycle 1$\rightarrow$2) \& Cycles 1+2$\rightarrow$3:} On Election Cycle~1$\rightarrow$2 ($N_{\text{test}}=2{,}683$, $14$ pages; not evaluated separately in Ex3, though Cycle~2 texts overlapped Dev 70\%), \textbf{LR L2} achieves $+0.040$ $[+0.010, +0.070]$ ($p_{\text{Holm}}=0.016$), while \textbf{RF L2} is positive in point estimate ($+0.029$) with its 95\% page CI marginally crossing zero ($[-0.004, +0.062]$, $p_{\text{Holm}}=0.045$). On Cycles~1+2$\rightarrow$3 ($N_{\text{test}}=4{,}376$, $22$ pages), both LR ($+0.055$ $[+0.034, +0.080]$) and RF ($+0.060$ $[+0.035, +0.088]$) are strongly positive ($p_{\text{Holm}}=0.004$).
     \item \textbf{Netanyahu-Dominance \& Per-Page Breadth:} Removing \textit{Benjamin Netanyahu} ($15.59\%$ of $N_4$; re-split $N_{\text{train}}=7{,}017$, $N_{\text{test}}=3{,}008$, $22$ pages) leaves positive, significant gains (LR $+0.042$ $[+0.027, +0.060]$, $p_{\text{Holm}}=0.002$; RF $+0.036$ $[+0.014, +0.054]$, $p_{\text{Holm}}=0.004$), confirming that the lift is not a single-page artifact. Across the $23$ test pages (Fig.~\ref{fig:per_page}), \textbf{L2 outperforms L1b on 20/23 pages ($87.0\%$) in LR and 16/23 pages ($69.6\%$) in RF}.
 \end{itemize}
 
 \begin{table}[htb!]
 \centering
-\caption{Robustness of Predefined Lexicon v2 (L2 vs.\ L1b) Across Thresholds, Minimum Reaction Volumes, Election Cycles (Including Blind Cycle 1$\rightarrow$2), and Netanyahu-Excluded Checks. Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
+\caption{Robustness of Predefined Lexicon v2 (L2 vs.\ L1b) Across Thresholds, Minimum Reaction Volumes, Election Cycles (Including Additional Chronological Check Cycle 1$\rightarrow$2), and Netanyahu-Excluded Checks. Source: \texttt{outputs/ablation\_and\_robustness.csv}.}
 \label{tab:ex4_robustness}
 \scriptsize
 \renewcommand{\arraystretch}{0.92}
@@ -471,8 +494,8 @@ Min reactions $\ge 20$ & LR & 3,561 & 10.4\% & 0.182 & +0.056 [+0.034, +0.083] &
 Min reactions $\ge 20$ & RF & 3,561 & 10.4\% & 0.191 & +0.053 [+0.026, +0.076] & 0.004 \\
 Min reactions $\ge 50$ & LR & 3,555 & 10.4\% & 0.182 & +0.057 [+0.035, +0.083] & 0.004 \\
 Min reactions $\ge 50$ & RF & 3,555 & 10.4\% & 0.192 & +0.053 [+0.028, +0.076] & 0.004 \\
-Cycle 1$\rightarrow$2 [BLIND] & LR & 2,683 & 9.2\% & 0.174 & +0.040 [+0.010, +0.070] & 0.016 \\
-Cycle 1$\rightarrow$2 [BLIND] & RF & 2,683 & 9.2\% & 0.172 & +0.029 [-0.004, +0.062] & 0.045 \\
+Cycle 1$\rightarrow$2 (Chrono) & LR & 2,683 & 9.2\% & 0.174 & +0.040 [+0.010, +0.070] & 0.016 \\
+Cycle 1$\rightarrow$2 (Chrono) & RF & 2,683 & 9.2\% & 0.172 & +0.029 [-0.004, +0.062] & 0.045 \\
 Cycles 1+2$\rightarrow$3 & LR & 4,376 & 10.9\% & 0.166 & +0.055 [+0.034, +0.080] & 0.004 \\
 Cycles 1+2$\rightarrow$3 & RF & 4,376 & 10.9\% & 0.195 & +0.060 [+0.035, +0.088] & 0.004 \\
 Split: 60/40 chronological & LR & 4,679 & 10.4\% & 0.158 & +0.044 [+0.018, +0.072] & 0.004 \\
@@ -499,7 +522,7 @@ Activity: Mid/low (16 pages) & RF & 1,827 & 11.1\% & 0.188 & +0.040 (descriptive
 \centering
 \includegraphics[width=0.82\textwidth]{fig3_ablation_and_robustness.pdf}
 \vspace{-0.4em}
-\caption{Panel A: \textit{Anti-Elitism/Corruption} is the largest single contributor to L2 lift, while standalone \textit{Out-group/Rival} is null. Panel B: L2 gains over L1b remain positive across thresholds, volume filters, splits, Netanyahu exclusion, and Cycles~1+2$\rightarrow$3 (with RF marginally crossing zero on blind Cycle~1$\rightarrow$2).}
+\caption{Panel A: \textit{Anti-Elitism/Corruption} is the largest single contributor to L2 lift, while standalone \textit{Out-group/Rival} is null. Panel B: L2 gains over L1b remain positive across thresholds, volume filters, splits, Netanyahu exclusion, and Cycles~1+2$\rightarrow$3 (with RF marginally crossing zero on the Cycle~1$\rightarrow$2 chronological check).}
 \label{fig:ablation}
 \end{figure}
 
@@ -542,11 +565,11 @@ FN & Boundary / near-cutoff noise & 2 / 50 & 4.0\% & Positive or routine posts l
 \end{tabularx}
 \end{table}
 
-Two sharp diagnostic insights emerge from these $100$ errors.
-First, \textbf{FP errors ($52\%$ supporter dilution; $49\%$ labeled non-fixable noise/shock)} largely reflect audience dynamics and baseline heterogeneity rather than broken regexes: fierce partisan attacks frequently rally supporters to click \textit{Like}/\textit{Love}, suppressing \textit{Angry} shares \citep[cf.][]{humprecht2024emotionalized}.
+Two sharp diagnostic insights emerge from these $100$ errors (mechanism labels reflect coded interpretations consistent with observed reaction shares rather than established user intent).
+First, \textbf{FP errors ($52\%$ coded as supporter-rallying dilution; $49\%$ rated noise/shock)} are consistent with audience dynamics and baseline heterogeneity rather than broken regexes: high-reach partisan attacks frequently draw heavy \textit{Like}/\textit{Love} volume, suppressing \textit{Angry} shares \citep[cf.][]{humprecht2024emotionalized}.
 Second, \textbf{FN errors ($66\%$ unseen lexical signal; $70\%$ judged fixable via features)} highlight specific \textbf{Hebrew NLP bottlenecks}: Lexicon v2 missed inflected verb/adjective forms of covered roots (e.g., shaming verbs and adjectival ``disgraceful''), double clitic prefixes (\textit{and-the-}, \textit{that-the-}), spelling variants (double-\textit{yod}), English code-switching, and judicial/corruption terms absent from the compact predefined list.
-Many of these cases were correctly ranked high by \textbf{LR L4} (TF-IDF), explaining the large AP jump from L2 ($0.174$) to L4 ($0.259$).
-Meanwhile, unvocalized Hebrew homographs (e.g., ``confiscating'' vs.\ ``boycotting''; ``their place'' vs.\ ``outrageous''; ``mutually responsible'' vs.\ ``Arabs'') and in-group partisan self-labeling (\textit{smol}) appeared directly in False Positives.
+Quantitatively, \textbf{LR L4} (TF-IDF) recovered $12/33$ ($36.4\%$) of unseen-lexical FNs at $p \ge 0.5$ ($14/50 = 28.0\%$ of all sampled FNs, assigning higher probability than LR L2 on $15/33$ and $18/50$ respectively), helping account for the AP jump from L2 ($0.174$) to L4 ($0.259$).
+Meanwhile, unvocalized Hebrew homographs appeared in False Positives: while prefixed \textit{bimkomam}/\textit{limkomam} were excluded in Lexicon v2, bare unprefixed \textit{mekomam} (``their place''; $2$ FPs) and \textit{hamekomem} ($1$ FP) still generated matches, alongside in-group partisan self-labeling (\textit{smol}).
 
 \section{Discussion, Limitations, and Ethics}
 
@@ -558,11 +581,11 @@ Three findings stand out relative to prior work:
 (1) \textit{Anti-Elitism/Corruption} carried the clearest predefined predictive signal, consistent with populist-rhetoric accounts \citep{jost2020populism, humprecht2024emotionalized}, whereas standalone \textit{Out-group/Rival} references represent an \textbf{informative narrow null} whose 95\% page-clustered CIs rule out RF gains above $+0.007$ and LR gains above $+0.034$, despite strong explanatory correlations in US data \citep{rathje2021outgroup}.
 Five differences help explain this divergence: (i) English vs.\ Hebrew morphology, (ii) two-party US vs.\ multiparty Israeli coalition politics, (iii) Twitter+Facebook vs.\ 2018--2020 Facebook pages, (iv) in-sample OLS vs.\ out-of-time within-author AP, and (v) partisan camp self-labeling (e.g., ``the left'' as a positive in-group cue) plus heavy supportive \textit{Like/Love} dilution on high-reach attack posts \citep[mirroring Trump in][]{humprecht2024emotionalized}.
 (2) Full-vocabulary TF-IDF (\textbf{L3}/\textbf{L4}) substantially outperformed the compact predefined lexicon, echoing \citet{pool2016distant} and \citet{benedetto2023transformer} that data-driven representations better capture morphology, multi-word political scandals, and emerging campaign vocabulary.
-(3) Weak and null outcomes remain scientifically informative: \texttt{LR L2 vs.\ L1a} is \textbf{inconclusive} at the page-clustered level ($[-0.012, +0.077]$, $p_{\text{Holm}}=0.054$), \texttt{RF L2} crossed zero on the untouched blind Cycle~1$\rightarrow$2 split, \texttt{LR L4} AP was slightly lower under v2 than v1 ($0.259$ vs.\ $0.274$), and \textit{Anti-Elitism/Corruption} had only $42.5\%$ contextual precision despite being the strongest predictor---demonstrating that lexical predictive utility does not imply clean semantic construct validity.
+(3) Weak and null outcomes remain scientifically informative: \texttt{LR L2 vs.\ L1a} is \textbf{inconclusive} at the page-clustered level ($[-0.012, +0.077]$, $p_{\text{Holm}}=0.054$), \texttt{RF L2} crossed zero on the Cycle~1$\rightarrow$2 chronological check, \texttt{LR L4} AP was slightly lower under v2 than v1 ($0.259$ vs.\ $0.274$), and the feature group labeled \textit{Anti-Elitism/Corruption} had only $42.5\%$ contextual precision despite providing the strongest predefined predictive contribution---demonstrating that lexical predictive utility does not imply clean semantic construct validity.
 
 \textbf{Corpus Confounds and Methodological Limitations (Direction of Bias and Fix).}
 \begin{itemize}
-    \item \textit{Non-blind test reuse:} Although Lexicon v2 was audited strictly on Dev, the primary 30\% test window had already been examined in Ex3 (\textbf{bias:} possible upward bias on 30\% test estimates; \textbf{fix:} pre-registered blind evaluation on post-2020 election waves, partially corroborated here by blind Cycle~1$\rightarrow$2).
+    \item \textit{Non-blind test reuse \& Cycle~2 text overlap:} Although Lexicon v2 was audited strictly on Dev, the primary 30\% test window had already been examined in Ex3, and Cycle~2 texts overlapped with Dev 70\% (\textbf{bias:} possible upward bias on 30\% test estimates and non-independence of Cycle~1$\rightarrow$2; \textbf{fix:} genuinely independent blind evaluation on post-2020 election waves).
     \item \textit{Single-coder Dev audit:} Because one coder annotated the 120 Dev posts, inter-rater reliability (Cohen's $\kappa$) is unavailable (\textbf{bias:} unquantified coding subjectivity of unknown direction; \textbf{fix:} independent dual coding targeting Cohen's $\kappa \ge 0.70$).
     \item \textit{Target ambiguity and modality blindness:} Static post-level reactions confound anger \textit{at} vs.\ \textit{with} the author (e.g., coalition-realignment backlash) and omit attached images, videos, and external news links (\textbf{bias:} irreducible label noise and downward bias on recall/AP when outrage comes from visual/external cues; \textbf{fix:} multimodal encoders and offline comment-stance separation).
     \item \textit{Hebrew morphology and homographs:} Fixed regex lists miss double prefixes (\textit{ve-ha-}, \textit{she-ha-}), verb/adjective inflections, and disambiguation of unvocalized homographs (\textbf{bias:} downward bias on L2 recall/AP and upward false-positive noise; \textbf{fix:} contextual Hebrew transformers such as AlephBERT/DictaBERT with morphological disambiguation).
@@ -577,10 +600,10 @@ Regarding dual-use risk \citep[cf.][Section~7]{benedetto2023transformer}, models
 
 \section{Conclusion}
 
-Predefined, literature-grounded Hebrew lexical and structural features (\textbf{L2}) receive \textbf{partial support} for improving out-of-time ranking of author-relative \textit{Angry}-reaction surges beyond metadata and length alone (three of four page-clustered CIs excluding zero; blind Cycle~1$\rightarrow$2 positive in LR and marginal in RF), while full-vocabulary TF-IDF (\textbf{L4}) delivers substantially stronger ranking gains.
-Dev-only human construct auditing and a 100-post paraphrased error taxonomy explain both why \textit{Anti-Elitism/Corruption} leads while standalone \textit{Out-group/Rival} is null and why surface Hebrew rules hit a clear ceiling: supporter-rallying dilution, unmodeled media, target ambiguity, camp-label inversion, unvocalized homographs, and missed morphological inflections.
-These findings remain strictly predictive, non-causal, and scoped to active 2018--2020 Hebrew political Facebook pages rather than general Israeli voters.
-Accordingly, the most direct next step uniquely motivated by this diagnosis is combining contextual Hebrew transformers with multimodal post features, accrual-controlled reaction snapshots, and dual-coded construct validation on a blind post-2020 election wave.
+Predefined, literature-grounded Hebrew lexical and structural features (\textbf{L2}) receive \textbf{partial support} for improving out-of-time ranking of author-relative \textit{Angry}-reaction surges beyond metadata and length alone (three of four page-clustered CIs excluding zero; additional chronological Cycle~1$\rightarrow$2 check positive in LR and marginal in RF), while full-vocabulary TF-IDF (\textbf{L4}) delivers substantially stronger ranking gains.
+Dev-only human construct auditing and a 100-post paraphrased error taxonomy explain both why the feature group labeled \textit{Anti-Elitism/Corruption} leads despite limited contextual precision while standalone \textit{Out-group/Rival} is null, and why surface Hebrew rules reach an observed performance limit: supporter-rallying dilution, unmodeled media, target ambiguity, camp-label inversion, unvocalized homographs, and missed morphological inflections.
+These findings remain strictly predictive, non-causal, and scoped to active 2018--2020 Hebrew political Facebook pages rather than general Israeli voters or real-time deployment.
+Accordingly, a targeted next step to test---without assuming guaranteed gains---is evaluating contextual Hebrew encoders alongside multimodal post features, accrual-controlled reaction snapshots, and dual-coded construct validation on a genuinely independent post-2020 election wave.
 
 \bibliographystyle{apalike}
 \bibliography{references}

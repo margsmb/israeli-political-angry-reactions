@@ -35,7 +35,7 @@
 - **On-Slide Text:** `ILElectionData` (13,570 → 11,876 clean Hebrew posts, 25 Dev / 23 Test pages). Outcome: $\text{AngryRatio} > \mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$. Mar 2020 0-comment anomaly (72.7%) does not affect Reactions.
 - **Speaker Notes:**
   - Walk briefly through exclusions: `No Text`, non-Hebrew (Ayman Odeh dropped), zero-reaction, and 214 text duplicates.
-  - Disclose clearly: 30% test window is a *non-blind re-evaluation* of Ex3; Cycle 1→2 is our *untouched blind* check.
+  - Disclose clearly: 30% test window is a *non-blind re-evaluation* of Ex3; Cycle 1→2 is an *additional chronological check* (Cycle 2 texts overlapped Dev 70%).
   - Confirm zero comments, shares, or future thresholds enter features or labels.
 
 ## Slide 4 (2:25–3:20 | 55 s) — Literature-Grounded Lexicon v2 & Setup
@@ -45,7 +45,7 @@
   2. Anti-Elitism / Corruption (6.0%) — Jost et al. (2020); Humprecht et al. (2024)
   3. Direct Anger (1.3%) — Bene (2017); Eberl et al. (2020)
   4. Expressive Punct. / Flooding (0.3%–0.7% each) — Pool & Nissim (2016)
-- **On-Slide Text:** Matched L0–L4 ladder; inner 56/14 forward validation tuning; LR + 5-seed RF; 1,000-draw Holm-corrected page-clustered CIs.
+- **On-Slide Text:** Matched L0–L4 ladder; inner 56/14 forward validation tuning; LR + 5-seed RF; paired page-clustered 95% bootstrap CIs and Holm-adjusted *p*-values.
 - **Speaker Notes:**
   - Note the two Dev-only collision catches we fixed before freezing v2 (*party* inflections and *in/to their place*).
   - Emphasize identical hyperparameter tuning budget for every ladder tier (`LR C`, `RF max_depth`).
@@ -70,7 +70,8 @@
   - LR L2 (Lexicon v2): 213 alerts | 20.0% precision | **4.01** false alarms / TP
   - RF L4 (Full Text): 91 alerts | 32.7% precision | **2.06** false alarms / TP
 - **Speaker Notes:**
-  - Translate AP into real analyst workload per 1,000 posts.
+  - Translate AP into real analyst workload per 1,000 posts (note: RF confusion counts use the 5-seed probability-averaged ensemble `p >= 0.5`: `32.7%` prec / `29.2%` rec, vs. per-seed mean `31.6%` / `28.4%` in Table 2).
+  - Exploratory shared Top-10% alert budget (`100` reviewed/1,000): LR catches `15.7 → 24.7 → 30.3` and RF `20.8 → 25.8 → 31.2` true surges (`L1b → L2 → L4`).
   - Emphasize the honest ceiling: 2–4 false alarms remain per true surge, so use for *triage/ranking*, not autonomous decisions.
   - Mention `fig2_pr_curves_L0_L4.png` is available in the paper.
 
@@ -86,16 +87,16 @@
   - Emphasize the nuance: Anti-Elitism predicts *Angry* surges best even though broad words (*disaster*, *danger*) often appear in non-populist contexts.
   - Note single-coder limitation (no Cohen's $\kappa$).
 
-## Slide 8 (6:35–7:35 | 60 s) — Robustness & Blind Temporal Check
+## Slide 8 (6:35–7:35 | 60 s) — Robustness & Additional Chronological Check
 **Message Title:** Lexical Gains Persist Across Thresholds, Netanyahu Exclusion, and 87% of Test Pages  
 - **Visual:** `outputs/figures/fig4_per_page_ap.png` OR `fig3` Panel B (recommend `fig4_per_page_ap.png` for instant visual clarity!).
 - **On-Slide Text:**
-  - **Blind Cycle 1→2:** LR +0.040 [+0.010, +0.070] (*p* = 0.016) | RF +0.029 [-0.004, +0.062]
+  - **Cycle 1→2 (Chrono check):** LR +0.040 [+0.010, +0.070] (*p* = 0.016) | RF +0.029 [-0.004, +0.062]
   - **Netanyahu excluded** (3,008 posts, 22 pages): LR +0.042 | RF +0.036
   - **Per-page wins (L2 > L1b):** 20/23 pages in LR (87%), 16/23 in RF (70%)
 - **Speaker Notes:**
   - Point out that results hold at 0.5/1/2$\sigma$, $\ge 20/\ge 50$ reactions, 60/40, 80/20, and expanding-history labels.
-  - Candidly flag that RF marginally crossed zero on the smaller 14-page blind Cycle 1→2 window.
+  - Candidly flag that Cycle 2 texts overlapped Dev 70% (so Cycle 1→2 is an additional chronological check, not an independent blind test) and RF marginally crossed zero on those 14 pages.
   - Confirm Netanyahu (15.6% of corpus) does not account for the lift.
 
 ## Slide 9 (7:35–8:50 | 75 s) — 100-Post Paraphrased Error Analysis

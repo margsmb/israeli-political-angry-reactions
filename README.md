@@ -13,10 +13,10 @@
 
 ---
 
-## Headline Verified Results (Non-Blind 30% Test Window + Blind Cycle 1→2 Check)
+## Headline Verified Results (Non-Blind 30% Test Window + Cycle 1→2 Chronological Check)
 
 Evaluated on $N_4 = 11,876$ cleaned Hebrew posts (`ILElectionData`, 1 Nov 2018 – 31 Mar 2020 UTC; Dev 70% `N=8,313`, 25 eligible pages, `9.03%` positive; Test 30% `N=3,563`, 23 active pages, `10.19%` positive) against frozen training-window thresholds ($\mu_{p,\text{train}} + 1\sigma_{p,\text{train}}$).  
-*Note: The 30% test window is a **non-blind re-evaluation** of the Ex3 pilot window; Election Cycle 1→2 (`N_test=2,683`, 14 pages) is an **untouched blind** temporal check.*
+*Note: The 30% test window is a **non-blind re-evaluation** of the Ex3 pilot window. Election Cycle 1→2 (`N_test=2,683`, 14 pages) is an **additional chronological robustness check** rather than a fully independent blind evaluation, because Cycle 2 texts overlapped the 70% Dev window used for Lexicon v2 refinement.*
 
 | Level | Model (Inner 56/14 Tuned) | AP | ΔAP vs. L1a [95% Page CI] | ΔAP vs. L1b [95% Page CI] | ROC-AUC | Prec (C1) | Rec (C1) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -32,8 +32,10 @@ Evaluated on $N_4 = 11,876$ cleaned Hebrew posts (`ILElectionData`, 1 Nov 2018 �
 | **L4** | LogReg (`C=2.0`) | **0.259** | **+0.122 [+0.085, +0.165]** | **+0.139 [+0.101, +0.173]** | 0.741 | 0.241 | 0.485 |
 | **L4** | RF 5-seed (`d=None`) | **0.263±0.005** | **+0.145 [+0.086, +0.204]** | **+0.126 [+0.085, +0.161]** | 0.742 | 0.316 | 0.284 |
 
-- **Pre-declared Decision Rule (`L2`):** **`PARTIAL_SUPPORT`** (3/4 primary page-clustered 95% CIs > 0 at $p_{\text{Holm}} = 0.004$; LR vs. L1a crosses 0 at page level, $p_{\text{Holm}} = 0.054$).
-- **Blind Cycle 1→2 (`N_test=2,683`):** LR L2 `+0.040 [+0.010, +0.070]` ($p_{\text{Holm}} = 0.016$); RF L2 `+0.029 [-0.004, +0.062]` ($p_{\text{Holm}} = 0.045$).
+- **Pre-declared Decision Rule (`L2`, fixed post-Ex3 / pre-Ex4):** **`PARTIAL_SUPPORT`** (3/4 primary paired page-clustered 95% bootstrap CIs > 0 with Holm-adjusted $p_{\text{Holm}} = 0.004$; LR vs. L1a crosses 0 at page level, $p_{\text{Holm}} = 0.054$).
+- **RF Aggregation Note:** Table metrics above are **5-seed means** (`seeds 42–46`; e.g., RF L4 Prec `31.6%`, Rec `28.4%`). Confusion-matrix workload counts in `outputs/confusion_and_practical_impact.csv` evaluate the **5-seed probability-averaged ensemble** (`mean(p) >= 0.5`; RF L4 Prec `32.7%`, Rec `29.2%`, `TP=106`, `FP=218`).
+- **Additional Chronological Check — Cycle 1→2 (`N_test=2,683`, non-independent of Dev 70%):** LR L2 `+0.040 [+0.010, +0.070]` ($p_{\text{Holm}} = 0.016$); RF L2 `+0.029 [-0.004, +0.062]` ($p_{\text{Holm}} = 0.045$).
+- **Exploratory Post-Hoc Checks (`outputs/exploratory_l4_vs_l3_and_topk.csv`):** `L4 vs L3` — LR `+0.007 [-0.008, +0.029]` ($p=0.183$, inconclusive), RF ensemble `+0.020 [+0.003, +0.036]` ($p=0.008$). Shared Top-10% review budget (`100` reviewed/1,000): LR catches `15.7 → 24.7 → 30.3` and RF `20.8 → 25.8 → 31.2` true surges (`L1b → L2 → L4`).
 - **Human Audits:** 120 Dev posts (`86.7%` surface / `65.5%` contextual precision; `n=119` context-coded); 100 Test errors (`50` FP + `50` FN across 22 pages each; fixability `n=99` rated).
 
 ---
@@ -54,7 +56,8 @@ Evaluated on $N_4 = 11,876$ cleaned Hebrew posts (`ILElectionData`, 1 Nov 2018 �
 │   ├── modeling.py                   # Matched inner 56/14 tuning, LR & 5-seed RF
 │   ├── stats_tests.py                # 1,000-draw paired/page bootstrap + Holm–Bonferroni
 │   ├── run_ex4_experiments.py        # Main L0–L4 ladder, v1 vs v2, practical impact
-│   ├── run_robustness.py             # Ablations, thresholds, blind C1→C2, Netanyahu exclusion
+│   ├── run_robustness.py             # Ablations, thresholds, C1→C2 chrono check, Netanyahu exclusion
+│   ├── run_exploratory_checks.py     # Exploratory post-hoc L4 vs L3 & shared-budget Top-K (read-only)
 │   ├── generate_figures.py           # 5 publication-ready 300 DPI PNG + PDF figures
 │   ├── build_coding_html.py          # Offline RTL Hebrew coding UIs (private_coding/)
 │   ├── compute_semantic_audit.py     # Anonymized Dev semantic precision aggregator
@@ -151,7 +154,9 @@ python -m src.compute_error_taxonomy
 - `outputs/confusion_and_practical_impact.csv`, `outputs/ablation_and_robustness.csv`, `outputs/per_page_ap_breakdown.csv`
 - `outputs/dev_semantic_audit_summary.csv`, `outputs/error_taxonomy_summary.csv`, `outputs/error_fixability_summary.csv`
 - `outputs/figures/fig1_forest_delta_ap.{png,pdf}` through `fig5_val_tuning_curves.{png,pdf}`
-- `outputs/verification_report.json` (`ALL_CHECKS_PASSED`) and `outputs/red_team_audit_report.md`
+- `outputs/verification_report.json` (`ALL_CHECKS_PASSED`), `outputs/red_team_audit_report.md`
+- `outputs/exploratory_l4_vs_l3_and_topk.csv` (exploratory post-hoc checks from saved predictions)
+- `outputs/NUMBER_TRACEABILITY_REPORT.csv`, `outputs/EXPERIMENT_DECISION_LOG.md`, `outputs/ACADEMIC_AUDIT_REPORT.md`
 
 ---
 
