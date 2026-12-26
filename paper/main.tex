@@ -286,7 +286,7 @@ Table~\ref{tab:deviations} records every intentional deviation from Ex3 to Ex4 a
 \toprule
 \textbf{Dimension} & \textbf{Ex3 Pilot} & \textbf{Ex4 Final Package} & \textbf{Rationale} \\
 \midrule
-Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missing out-group & 3 literature-grounded lexical categories (adding \textit{Out-group/Rival}; dropping \textit{urgency}) + 4 structural & Align 1:1 with Section~2.2 literature; address Prof.\ Schler critique \\
+Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missing out-group & 3 literature-grounded lexical categories (adding \textit{Out-group/Rival}; dropping \textit{urgency}) + 4 structural & Align 1:1 with Section~2.2 literature; remove ungrounded category \\
 Prefix-collision exclusions & Classic exclusions only (\textit{miskena}, \textit{levusha}, \textit{kvusha}) & Added \textit{miflaget/miflagot} and \textit{bimkomam/limkomam} exclusions; Dev-only script lock & Caught strictly on Dev audit prior to freezing v2 \\
 Hyperparameter tuning & Shared $C=2.0$, $d=16$ across all ladder levels & Independent matched grid per level (\texttt{LR C} 7 values; \texttt{RF depth} 5 values) & Equal tuning budget per tier \\
 Multiple-testing correction & Bootstrap 95\% CIs without Holm adjustment & Empirical bootstrap $p$-values + step-down Holm--Bonferroni correction & Control family-wise error across comparisons \\
