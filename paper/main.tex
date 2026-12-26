@@ -286,7 +286,7 @@ Table~\ref{tab:deviations} records every intentional deviation from Ex3 to Ex4 a
 \toprule
 \textbf{Dimension} & \textbf{Ex3 Pilot} & \textbf{Ex4 Final Package} & \textbf{Rationale} \\
 \midrule
-Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missing out-group & 3 literature-grounded lexical categories (adding \textit{Out-group/Rival}; dropping \textit{urgency}) + 4 structural & Align 1:1 with Section~2.2 literature; remove ungrounded category \\
+Lexicon categories & 4 ad-hoc regex categories including \textit{urgency}; missing out-group & 3 literature-grounded lexical categories (adding \textit{Out-group/Rival}; dropping \textit{urgency}) + 4 structural features (1 category) & Align 1:1 with Section~2.2 literature; remove ungrounded category \\
 Prefix-collision exclusions & Classic exclusions only (\textit{miskena}, \textit{levusha}, \textit{kvusha}) & Added \textit{miflaget/miflagot} and \textit{bimkomam/limkomam} exclusions; Dev-only script lock & Caught strictly on Dev audit prior to freezing v2 \\
 Hyperparameter tuning & Shared $C=2.0$, $d=16$ across all ladder levels & Independent matched grid per level (\texttt{LR C} 7 values; \texttt{RF depth} 5 values) & Equal tuning budget per tier \\
 Multiple-testing correction & Bootstrap 95\% CIs without Holm adjustment & Empirical bootstrap $p$-values + step-down Holm--Bonferroni correction & Control family-wise error across comparisons \\
@@ -692,7 +692,7 @@ Tables~\ref{tab:lexicon_v2}--\ref{tab:lexicon_v2_rules} reproduce the complete s
 \toprule
 \textbf{Category (Feature)} & \textbf{Literature Grounding} & \multicolumn{1}{l}{\textbf{Hebrew Stems / Phrases}} & \textbf{English Glosses \& Rules (LTR)} & \multicolumn{1}{l@{}}{\textbf{Exclusions}} \\
 \midrule
-Out-group / Political Rival (\texttt{lex\_outgroup\_rival}) & Rathje et al.\ (2021) [exp(b)=2.19]; Jost et al.\ (2020) [IRR=2.45 / 2.34]; Heiss et al.\ (2019); Humprecht et al.\ (2024) & \texthebrew{שמאל}, \texthebrew{שמאלני}, \texthebrew{יריב}, \texthebrew{מתחר}, \texthebrew{גוש חוסם}, \texthebrew{ממשלת מיעוט}, \texthebrew{אויב}, \texthebrew{קיצוני}, \texthebrew{מסית}, \texthebrew{הסתה}, \texthebrew{פילוג}, \texthebrew{מפלג}, \texthebrew{מחרימ}, \texthebrew{תומכי טרור}, \texthebrew{גזענ} & the left (camp); leftist; rival/opponent; competitor; blocking bloc; minority government; enemy; extremist; inciter; incitement; division; divisive (non-party); boycotter; terror supporters; racist/racism. Standard single-prefix \& plural/fem.\ inflections (see JSON for exact masks). & \texthebrew{מפלגת}, \texthebrew{מפלגות}, \texthebrew{המפלגות}, \texthebrew{למפלגת}, \texthebrew{במפלגת}, \texthebrew{למפלגות}, \texthebrew{במפלגות}, \texthebrew{ומפלגת}, \texthebrew{ומפלגות}, \texthebrew{שמפלגת}, \texthebrew{ממפלגות}, \texthebrew{כמפלגת}, \texthebrew{ממפלגת}, \texthebrew{שמפלגות}, \texthebrew{המפלגת} \\ \addlinespace
+Out-group / Political Rival (\texttt{lex\_outgroup\_rival}) & Rathje et al.\ (2021) [exp(b)=2.19]; Jost et al.\ (2020) [IRR=2.45 / 2.34]; Heiss et al.\ (2019); Humprecht et al.\ (2024) & \texthebrew{שמאל}, \texthebrew{שמאלני}, \texthebrew{יריב}, \texthebrew{מתחר}, \texthebrew{גוש חוסם}, \texthebrew{ממשלת מיעוט}, \texthebrew{אויב}, \texthebrew{קיצוני}, \texthebrew{מסית}, \texthebrew{הסתה}, \texthebrew{פילוג}, \texthebrew{מפלג}, \texthebrew{מחרימ}, \texthebrew{תומכי טרור}, \texthebrew{גזענ} & the left (camp); leftist; rival/opponent; competitor; blocking bloc; minority government; enemy; extremist; inciter; incitement; division; divisive (non-party); boycotter; terror supporters; racist/racism. Standard single-prefix \& plural/fem.\ inflections (see Table~\ref{tab:lexicon_v2_rules} \& JSON for exact masks). & \texthebrew{מפלגת}, \texthebrew{מפלגות}, \texthebrew{המפלגות}, \texthebrew{למפלגת}, \texthebrew{במפלגת}, \texthebrew{למפלגות}, \texthebrew{במפלגות}, \texthebrew{ומפלגת}, \texthebrew{ומפלגות}, \texthebrew{שמפלגת}, \texthebrew{ממפלגות}, \texthebrew{כמפלגת}, \texthebrew{ממפלגת}, \texthebrew{שמפלגות}, \texthebrew{המפלגת} \\ \addlinespace
 Anti-Elitism \& Corruption (\texttt{lex\_antielite\_corrupt}) & Jost et al.\ (2020) [IRR=1.66]; Humprecht et al.\ (2024); Blassnig \& Wirz (2019) & \texthebrew{מושחת}, \texthebrew{שחיתות}, \texthebrew{שוחד}, \texthebrew{עבריין}, \texthebrew{בושה}, \texthebrew{בגידה}, \texthebrew{חרפה}, \texthebrew{אסון}, \texthebrew{סכנה}, \texthebrew{אליט}, \texthebrew{ממסד}, \texthebrew{מאפיה}, \texthebrew{דיקטטור}, \texthebrew{כנופיה}, \texthebrew{הון שלטון} & corrupt; corruption; bribery; criminal/offender; shame (restricted prefixes); betrayal; disgrace; disaster; danger (restricted prefixes); elite/elites; establishment; mafia; dictator/dictatorship; gang/clique; capital-power nexus. & \texthebrew{מסכנה}, \texthebrew{מסכנים}, \texthebrew{מסכנות}, \texthebrew{למסכנה}, \texthebrew{לבושה}, \texthebrew{כבושה} \\ \addlinespace
 Direct Anger \& Negative Affect (\texttt{lex\_direct\_anger}) & Bene (2017); Eberl et al.\ (2020); Jost et al.\ (2020) [IRR=1.38]; Brady et al.\ (2017) [IRR=1.20] & \texthebrew{זעם}, \texthebrew{זועם}, \texthebrew{כעס}, \texthebrew{כועס}, \texthebrew{מרתיח}, \texthebrew{ביזיון}, \texthebrew{מקומם}, \texthebrew{שערוריה}, \texthebrew{גועל}, \texthebrew{מזעזע} & rage/fury; furious; anger; angry; infuriating; disgrace/scandal; outrageous (restricted prefixes); scandal (both spellings); disgust; shocking/appalling. & \texthebrew{במקומם}, \texthebrew{למקומם} \\ \addlinespace
 \midrule
@@ -836,33 +836,33 @@ Figure~\ref{fig:tuning} shows the matched inner $56/14$ forward validation curve
 \caption{Per-Page Out-of-Time AP Breakdown Across All 23 Active Test Pages (Source: \texttt{outputs/per\_page\_ap\_breakdown.csv}).}
 \label{tab:per_page}
 \scriptsize
-\begin{tabular}{@{} l r r c c c c c c @{}}
+\begin{tabular}{@{} l r r c c c c c c c @{}}
 \toprule
-\textbf{Page} & \textbf{$N_{\text{test}}$} & \textbf{Pos.} & \textbf{Prev.} & \textbf{LR L1b} & \textbf{LR L2} & \textbf{LR L4} & \textbf{RF L1b} & \textbf{RF L2} \\
+\textbf{Page} & \textbf{$N_{\text{test}}$} & \textbf{Pos.} & \textbf{Prev.} & \textbf{LR L1b} & \textbf{LR L2} & \textbf{LR L4} & \textbf{RF L1b} & \textbf{RF L2} & \textbf{RF L4} \\
 \midrule
-Benjamin Netanyahu & 547 & 47 & 8.6\% & 0.114 & 0.263 & 0.332 & 0.200 & 0.279 \\
-Itamar Ben-Gvir & 341 & 38 & 11.1\% & 0.211 & 0.214 & 0.312 & 0.171 & 0.183 \\
-Benny Gantz & 318 & 43 & 13.5\% & 0.154 & 0.268 & 0.271 & 0.188 & 0.243 \\
-Naftali Bennett & 250 & 12 & 4.8\% & 0.107 & 0.226 & 0.301 & 0.074 & 0.240 \\
-Miri Regev & 235 & 12 & 5.1\% & 0.054 & 0.256 & 0.263 & 0.151 & 0.301 \\
-Yair Lapid & 232 & 24 & 10.3\% & 0.122 & 0.138 & 0.290 & 0.202 & 0.225 \\
-Ayelet Shaked & 199 & 19 & 9.5\% & 0.105 & 0.234 & 0.166 & 0.097 & 0.223 \\
-Nitzan Horowitz & 145 & 10 & 6.9\% & 0.076 & 0.238 & 0.444 & 0.185 & 0.189 \\
-Rafi Peretz & 129 & 18 & 14.0\% & 0.128 & 0.232 & 0.185 & 0.122 & 0.168 \\
-Avigdor Liberman & 129 & 22 & 17.1\% & 0.161 & 0.281 & 0.454 & 0.341 & 0.312 \\
-Moshe Bogie Ya'alon & 123 & 12 & 9.8\% & 0.080 & 0.194 & 0.201 & 0.083 & 0.134 \\
-Itzik Shmuli & 120 & 40 & 33.3\% & 0.324 & 0.478 & 0.589 & 0.379 & 0.465 \\
-Bezazel Smotrich & 115 & 2 & 1.7\% & 0.019 & 0.019 & 0.030 & 0.032 & 0.067 \\
-Ehud Barak & 102 & 7 & 6.9\% & 0.105 & 0.136 & 0.094 & 0.140 & 0.233 \\
-Stav Shaffir & 91 & 13 & 14.3\% & 0.134 & 0.143 & 0.350 & 0.304 & 0.401 \\
-Gabi Ashkenazi & 84 & 5 & 6.0\% & 0.078 & 0.229 & 0.250 & 0.053 & 0.050 \\
-Amir Peretz & 79 & 11 & 13.9\% & 0.148 & 0.213 & 0.420 & 0.178 & 0.214 \\
-Orly Levy-Abkasis & 73 & 5 & 6.9\% & 0.090 & 0.113 & 0.190 & 0.261 & 0.111 \\
-Aryeh Deri & 68 & 3 & 4.4\% & 0.076 & 0.088 & 0.089 & 0.264 & 0.239 \\
-Moshe Feiglin & 67 & 4 & 6.0\% & 0.080 & 0.069 & 0.136 & 0.234 & 0.107 \\
-Merav Michaeli & 54 & 8 & 14.8\% & 0.168 & 0.321 & 0.300 & 0.129 & 0.148 \\
-Tamar Zandberg & 49 & 7 & 14.3\% & 0.172 & 0.187 & 0.263 & 0.204 & 0.158 \\
-Moshe kahalon & 13 & 1 & 7.7\% & 0.167 & 0.143 & 1.000 & 1.000 & 0.250 \\
+Benjamin Netanyahu & 547 & 47 & 8.6\% & 0.114 & 0.263 & 0.332 & 0.200 & 0.279 & 0.410 \\
+Itamar Ben-Gvir & 341 & 38 & 11.1\% & 0.211 & 0.214 & 0.312 & 0.171 & 0.183 & 0.325 \\
+Benny Gantz & 318 & 43 & 13.5\% & 0.154 & 0.268 & 0.271 & 0.188 & 0.243 & 0.245 \\
+Naftali Bennett & 250 & 12 & 4.8\% & 0.107 & 0.226 & 0.301 & 0.074 & 0.240 & 0.241 \\
+Miri Regev & 235 & 12 & 5.1\% & 0.054 & 0.256 & 0.263 & 0.151 & 0.301 & 0.308 \\
+Yair Lapid & 232 & 24 & 10.3\% & 0.122 & 0.138 & 0.290 & 0.202 & 0.225 & 0.302 \\
+Ayelet Shaked & 199 & 19 & 9.5\% & 0.105 & 0.234 & 0.166 & 0.097 & 0.223 & 0.257 \\
+Nitzan Horowitz & 145 & 10 & 6.9\% & 0.076 & 0.238 & 0.444 & 0.185 & 0.189 & 0.365 \\
+Rafi Peretz & 129 & 18 & 14.0\% & 0.128 & 0.232 & 0.185 & 0.122 & 0.168 & 0.210 \\
+Avigdor Liberman & 129 & 22 & 17.1\% & 0.161 & 0.281 & 0.454 & 0.341 & 0.312 & 0.407 \\
+Moshe Bogie Ya'alon & 123 & 12 & 9.8\% & 0.080 & 0.194 & 0.201 & 0.083 & 0.134 & 0.335 \\
+Itzik Shmuli & 120 & 40 & 33.3\% & 0.324 & 0.478 & 0.589 & 0.379 & 0.465 & 0.559 \\
+Bezazel Smotrich & 115 & 2 & 1.7\% & 0.019 & 0.019 & 0.030 & 0.032 & 0.067 & 0.019 \\
+Ehud Barak & 102 & 7 & 6.9\% & 0.105 & 0.136 & 0.094 & 0.140 & 0.233 & 0.116 \\
+Stav Shaffir & 91 & 13 & 14.3\% & 0.134 & 0.143 & 0.350 & 0.304 & 0.401 & 0.495 \\
+Gabi Ashkenazi & 84 & 5 & 6.0\% & 0.078 & 0.229 & 0.250 & 0.053 & 0.050 & 0.123 \\
+Amir Peretz & 79 & 11 & 13.9\% & 0.148 & 0.213 & 0.420 & 0.178 & 0.214 & 0.288 \\
+Orly Levy-Abkasis & 73 & 5 & 6.9\% & 0.090 & 0.113 & 0.190 & 0.261 & 0.111 & 0.143 \\
+Aryeh Deri & 68 & 3 & 4.4\% & 0.076 & 0.088 & 0.089 & 0.264 & 0.239 & 0.125 \\
+Moshe Feiglin & 67 & 4 & 6.0\% & 0.080 & 0.069 & 0.136 & 0.234 & 0.107 & 0.120 \\
+Merav Michaeli & 54 & 8 & 14.8\% & 0.168 & 0.321 & 0.300 & 0.129 & 0.148 & 0.398 \\
+Tamar Zandberg & 49 & 7 & 14.3\% & 0.172 & 0.187 & 0.263 & 0.204 & 0.158 & 0.240 \\
+Moshe kahalon & 13 & 1 & 7.7\% & 0.167 & 0.143 & 1.000 & 1.000 & 0.250 & 1.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
